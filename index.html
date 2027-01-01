@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Mithu Roy — Developer | mithuroy.is-a.dev</title>
+    <meta name="description" content="Mithu Roy — full-stack developer and AI automation builder from Bangladesh. Portfolio at mithuroy.is-a.dev" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #030704;
+        --panel: #071009;
+        --panel-2: #0a170d;
+        --line: #1d3a24;
+        --green: #33ff66;
+        --green-dim: #1fae4a;
+        --green-soft: #8dffb0;
+        --text: #c9f7d4;
+        --muted: #6f9a7a;
+        --amber: #ffb000;
+        --cyan: #39d5ff;
+        --red: #ff4d5e;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 15px;
+        line-height: 1.65;
+        overflow-x: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: var(--green); color: #02120a; }
+
+      #matrix {
+        position: fixed; inset: 0; z-index: 0;
+        opacity: .34; pointer-events: none;
+      }
+      .scanlines {
+        position: fixed; inset: 0; z-index: 3; pointer-events: none;
+        background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+        mix-blend-mode: multiply;
+      }
+      .vignette {
+        position: fixed; inset: 0; z-index: 2; pointer-events: none;
+        background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+      }
+
+      .wrap { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 0 18px 70px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 10;
+        margin: 0 -18px; padding: 0 18px;
+        background: rgba(3, 10, 5, .88);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 1020px; margin: 0 auto;
+        display: flex; align-items: center; gap: 14px;
+        min-height: 54px; flex-wrap: wrap; padding: 6px 0;
+      }
+      .dots { display: flex; gap: 7px; }
+      .dots span { width: 12px; height: 12px; border-radius: 50%; display: block; }
+      .dots .r { background: #ff5f57; } .dots .y { background: #febc2e; } .dots .g { background: #28c840; }
+      .path { color: var(--muted); font-size: 13px; white-space: nowrap; }
+      .path b { color: var(--green); font-weight: 700; }
+      nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+      nav a {
+        color: var(--green-soft); text-decoration: none; font-size: 13.5px;
+        padding: 9px 10px; min-height: 38px; display: inline-flex; align-items: center;
+      }
+      nav a::before { content: "./"; color: var(--muted); }
+      nav a:hover, nav a:focus-visible { color: #02120a; background: var(--green); outline: none; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .boot { color: var(--muted); font-size: 13px; min-height: 4.9em; white-space: pre-wrap; word-break: break-word; }
+      .boot .ok { color: var(--green); }
+      .ascii {
+        color: var(--green);
+        font-size: clamp(6.5px, 1.82vw, 14px);
+        line-height: 1.18; font-weight: 800;
+        text-shadow: 0 0 12px rgba(51,255,102,.55), 0 0 34px rgba(51,255,102,.25);
+        white-space: pre; overflow: hidden; margin: 14px 0 6px;
+        user-select: none;
+      }
+      .prompt-line { font-size: clamp(15px, 3.4vw, 19px); margin-top: 18px; word-break: break-word; }
+      .user { color: var(--green); font-weight: 700; }
+      .at { color: var(--muted); }
+      .host { color: var(--cyan); font-weight: 700; }
+      .dir { color: var(--amber); }
+      .cmd { color: #fff; }
+      .role-line { font-size: clamp(19px, 4.6vw, 30px); font-weight: 800; color: #eaffef; margin: 10px 0 4px; min-height: 1.5em; }
+      .role-line .gt { color: var(--green); }
+      #typed { text-shadow: 0 0 14px rgba(51,255,102,.4); }
+      .cursor {
+        display: inline-block; width: .62em; height: 1.05em; vertical-align: text-bottom;
+        background: var(--green); margin-left: 3px;
+        box-shadow: 0 0 10px rgba(51,255,102,.8);
+        animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      .hero-sub { color: var(--muted); max-width: 640px; margin: 12px 0 0; }
+      .hero-sub b { color: var(--green-soft); font-weight: 500; }
+      .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 46px; padding: 10px 18px;
+        border: 1px solid var(--green); color: var(--green);
+        text-decoration: none; font-weight: 700; font-size: 14px;
+        background: rgba(51,255,102,.06);
+        transition: background .15s, color .15s, box-shadow .15s;
+      }
+      .btn:hover, .btn:focus-visible {
+        background: var(--green); color: #02120a; outline: none;
+        box-shadow: 0 0 22px rgba(51,255,102,.45);
+      }
+      .btn.ghost { border-color: var(--line); color: var(--green-soft); background: transparent; }
+      .btn.ghost:hover, .btn.ghost:focus-visible { border-color: var(--green); background: rgba(51,255,102,.1); color: var(--green); box-shadow: none; }
+
+      .status-strip {
+        display: flex; flex-wrap: wrap; gap: 8px 26px;
+        margin-top: 34px; padding: 14px 16px;
+        border: 1px dashed var(--line); background: rgba(7,16,9,.72);
+        font-size: 13px; color: var(--muted);
+      }
+      .status-strip b { color: var(--green); font-weight: 700; }
+      .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 1.6s ease-in-out infinite; vertical-align: middle; margin-right: 6px; }
+      @keyframes pulse { 50% { opacity: .35; } }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 64px; scroll-margin-top: 76px; }
+      .sec-head { font-size: clamp(16px, 3.6vw, 20px); margin: 0 0 6px; word-break: break-word; }
+      .sec-rule { border: 0; border-top: 1px solid var(--line); margin: 0 0 22px; position: relative; }
+      .sec-rule::after { content: ""; position: absolute; left: 0; top: -1px; width: 120px; border-top: 2px solid var(--green); box-shadow: 0 0 10px rgba(51,255,102,.6); }
+      .comment { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; }
+      .comment::before { content: "// "; color: var(--green-dim); }
+
+      .window {
+        border: 1px solid var(--line); background: rgba(7,16,9,.85);
+        box-shadow: 0 18px 50px rgba(0,0,0,.5), inset 0 0 60px rgba(51,255,102,.03);
+      }
+      .window-bar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 9px 14px; border-bottom: 1px solid var(--line);
+        background: var(--panel-2); font-size: 12.5px; color: var(--muted);
+      }
+      .window-bar .dots span { width: 10px; height: 10px; }
+      .window-body { padding: 20px; }
+
+      /* about */
+      .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 26px; }
+      .about-grid p { margin: 0 0 14px; color: var(--text); }
+      .about-grid p:last-child { margin-bottom: 0; }
+      .hl { color: var(--green); }
+      .fact { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dotted var(--line); font-size: 13.5px; }
+      .fact:last-child { border-bottom: 0; }
+      .fact .k { color: var(--muted); white-space: nowrap; }
+      .fact .v { color: var(--green-soft); text-align: right; word-break: break-word; }
+
+      /* skills */
+      .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 44px; }
+      .skill { padding: 10px 0; }
+      .skill-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 7px; }
+      .skill-top .name { color: #eaffef; font-weight: 500; }
+      .skill-top .name::before { content: "▸ "; color: var(--green); }
+      .skill-top .lvl { color: var(--muted); }
+      .bar { height: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.5); position: relative; overflow: hidden; }
+      .bar i {
+        position: absolute; inset: 0 auto 0 0; width: 0;
+        background: repeating-linear-gradient(90deg, var(--green) 0 8px, rgba(51,255,102,.55) 8px 11px);
+        box-shadow: 0 0 12px rgba(51,255,102,.5);
+        transition: width 1.2s cubic-bezier(.22,.8,.3,1);
+      }
+      .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+      .tag {
+        border: 1px solid var(--line); color: var(--green-soft);
+        padding: 6px 12px; font-size: 12.5px; background: rgba(51,255,102,.04);
+      }
+      .tag::before { content: "#"; color: var(--green-dim); }
+      .tag:hover { border-color: var(--green); color: var(--green); }
+
+      /* projects */
+      .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .project {
+        border: 1px solid var(--line); background: rgba(7,16,9,.88);
+        padding: 20px; display: flex; flex-direction: column; gap: 10px;
+        transition: border-color .15s, box-shadow .15s, transform .15s;
+      }
+      .project:hover { border-color: var(--green-dim); box-shadow: 0 0 0 1px rgba(51,255,102,.25), 0 14px 36px rgba(0,0,0,.5); transform: translateY(-2px); }
+      .project .file { color: var(--muted); font-size: 12px; }
+      .project .file .perm { color: var(--amber); }
+      .project h3 { margin: 0; font-size: 18px; color: #eaffef; }
+      .project h3::before { content: "> "; color: var(--green); }
+      .project p { margin: 0; color: var(--muted); font-size: 13.5px; flex: 1; }
+      .project .stack { display: flex; flex-wrap: wrap; gap: 7px; }
+      .project .stack span { font-size: 11.5px; color: var(--cyan); border: 1px solid rgba(57,213,255,.35); padding: 2px 8px; }
+      .project a.run {
+        color: var(--green); text-decoration: none; font-weight: 700; font-size: 13.5px;
+        display: inline-flex; align-items: center; min-height: 38px; padding: 4px 2px;
+      }
+      .project a.run:hover, .project a.run:focus-visible { text-decoration: underline; outline: none; text-shadow: 0 0 10px rgba(51,255,102,.7); }
+
+      /* terminal */
+      .term-body {
+        padding: 18px 20px 14px; height: 340px; overflow-y: auto;
+        font-size: 13.5px; background: rgba(2,8,4,.92);
+        scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+      }
+      .term-body::-webkit-scrollbar { width: 8px; }
+      .term-body::-webkit-scrollbar-thumb { background: var(--line); }
+      .term-out { white-space: pre-wrap; word-break: break-word; margin: 0 0 6px; color: var(--text); }
+      .term-out .dim { color: var(--muted); }
+      .term-out .g { color: var(--green); }
+      .term-out .a { color: var(--amber); }
+      .term-out .c { color: var(--cyan); }
+      .term-out .r { color: var(--red); }
+      .term-out a { color: var(--cyan); }
+      .term-input-row {
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 20px; border-top: 1px solid var(--line);
+        background: var(--panel-2); font-size: 13.5px;
+      }
+      .term-input-row .ps1 { white-space: nowrap; }
+      #term-input {
+        flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+        color: #fff; font: inherit; caret-color: var(--green); min-height: 36px; padding: 4px 0;
+      }
+      .quick { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+      .quick button {
+        font: inherit; font-size: 12.5px; cursor: pointer;
+        background: transparent; color: var(--green-soft);
+        border: 1px solid var(--line); padding: 9px 14px; min-height: 38px;
+      }
+      .quick button::before { content: "$ "; color: var(--green-dim); }
+      .quick button:hover, .quick button:focus-visible { border-color: var(--green); color: var(--green); outline: none; background: rgba(51,255,102,.07); }
+
+      /* contact / footer */
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .contact-card { border: 1px solid var(--line); background: rgba(7,16,9,.88); padding: 20px; }
+      .contact-card h3 { margin: 0 0 8px; font-size: 15px; color: #eaffef; }
+      .contact-card p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+      .contact-card a { color: var(--green); text-decoration: none; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; min-height: 38px; padding: 4px 2px; word-break: break-all; }
+      .contact-card a:hover { text-decoration: underline; }
+      footer {
+        margin-top: 70px; padding-top: 22px; border-top: 1px solid var(--line);
+        color: var(--muted); font-size: 12.5px; text-align: center;
+      }
+      footer .g { color: var(--green); }
+
+      .reveal { transition: opacity .6s ease, transform .6s ease; }
+      .reveal.pre { opacity: 0; transform: translateY(14px); }
+      .reveal.in { opacity: 1; transform: none; }
+
+      @media (max-width: 760px) {
+        .about-grid, .skills, .projects, .contact-grid { grid-template-columns: 1fr; }
+        .window-body { padding: 16px; }
+        .term-body { height: 300px; padding: 14px 16px 10px; }
+        .term-input-row { padding: 10px 16px; }
+        .path { display: none; }
+        section { margin-top: 50px; }
+        .hero { padding-top: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .cursor, .pulse { animation: none; }
+        .reveal, .reveal.pre { opacity: 1; transform: none; transition: none; }
+        .bar i { transition: none; }
+        .project { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="matrix" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="topbar">
+        <div class="topbar-in">
+          <div class="dots" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <span class="path"><b>mithu@mithuroy.is-a.dev</b>: ~/portfolio</span>
+          <nav aria-label="Sections">
+            <a href="#about">about</a>
+            <a href="#skills">skills</a>
+            <a href="#projects">projects</a>
+            <a href="#terminal">terminal</a>
+            <a href="#contact">contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <div class="boot" id="boot" aria-hidden="true"></div>
+
+        <div class="ascii" aria-hidden="true">███╗   ███╗ ██╗ ████████╗ ██╗  ██╗ ██╗   ██╗   ██████╗   ██████╗  ██╗   ██╗
+████╗ ████║ ██║ ╚══██╔══╝ ██║  ██║ ██║   ██║   ██╔══██╗ ██╔═══██╗ ╚██╗ ██╔╝
+██╔████╔██║ ██║    ██║    ███████║ ██║   ██║   ██████╔╝ ██║   ██║  ╚████╔╝
+██║╚██╔╝██║ ██║    ██║    ██╔══██║ ██║   ██║   ██╔══██╗ ██║   ██║   ╚██╔╝
+██║ ╚═╝ ██║ ██║    ██║    ██║  ██║ ╚██████╔╝   ██║  ██║ ╚██████╔╝    ██║
+╚═╝     ╚═╝ ╚═╝    ╚═╝    ╚═╝  ╚═╝  ╚═════╝    ╚═╝  ╚═╝  ╚═════╝     ╚═╝</div>
+
+        <p class="prompt-line"><span class="user">mithu</span><span class="at">@</span><span class="host">mithuroy</span><span class="at">:</span><span class="dir">~</span><span class="at">$</span> <span class="cmd">whoami</span></p>
+        <p class="role-line"><span class="gt">&gt;</span> <span id="typed"></span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="hero-sub">I'm <b>Mithu Roy</b>. I build <b>web apps, AI automation systems</b> and content platforms that run on their own — code that works while I sleep. Welcome to my terminal at <b>mithuroy.is-a.dev</b>.</p>
+
+        <div class="cta">
+          <a class="btn" href="#projects">[ ./view_projects ]</a>
+          <a class="btn ghost" href="#terminal">[ open_terminal ]</a>
+        </div>
+
+        <div class="status-strip">
+          <span><span class="pulse" aria-hidden="true"></span>STATUS: <b>ONLINE</b></span>
+          <span>LOCATION: <b>BANGLADESH</b></span>
+          <span>DOMAIN: <b>mithuroy.is-a.dev</b></span>
+          <span>LIVE PROJECTS: <b>4</b></span>
+          <span>MODE: <b>BUILDING 24/7</b></span>
+        </div>
+      </div>
+
+      <!-- ================= ABOUT ================= -->
+      <section id="about" class="reveal">
+        <h2 class="sec-head"><span class="user">mithu</span><span class="at">@</span><span class="host">mithuroy</span><span class="at">:</span><span class="dir">~</span><span class="at">$</span> <span class="cmd">cat about.txt</span></h2>
+        <hr class="sec-rule" />
+        <div class="window">
+          <div class="window-bar">
+            <div class="dots" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <span>about.txt — read-only</span>
+          </div>
+          <div class="window-body about-grid">
+            <div>
+              <p>Hello, world. I'm <span class="hl">Mithu Roy</span> — a <span class="hl">developer &amp; automation builder</span> from Bangladesh. I turn repetitive manual work into systems that run themselves.</p>
+              <p>My main build is <span class="hl">PRM AUTOMATION</span> — an AI platform where users connect their social accounts and AI writes, designs and posts content automatically, every day, hands-off.</p>
+              <p>I also run content websites and grow them with <span class="hl">SEO, Pinterest and social automation</span> for an international audience. If it can be automated, I automate it.</p>
+            </div>
+            <div>
+              <div class="fact"><span class="k">name</span><span class="v">Mithu Roy</span></div>
+              <div class="fact"><span class="k">website</span><span class="v">mithuroy.is-a.dev</span></div>
+              <div class="fact"><span class="k">role</span><span class="v">Full-Stack Developer</span></div>
+              <div class="fact"><span class="k">focus</span><span class="v">AI Automation / SaaS</span></div>
+              <div class="fact"><span class="k">location</span><span class="v">Bangladesh (GMT+6)</span></div>
+              <div class="fact"><span class="k">audience</span><span class="v">USA · Canada · Australia</span></div>
+              <div class="fact"><span class="k">status</span><span class="v">open to projects</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills" class="reveal">
+        <h2 class="sec-head"><span class="user">mithu</span><span class="at">@</span><span class="host">mithuroy</span><span class="at">:</span><span class="dir">~</span><span class="at">$</span> <span class="cmd">./skills --list</span></h2>
+        <hr class="sec-rule" />
+        <p class="comment">loading skill modules... done.</p>
+        <div class="skills" id="skill-list">
+          <div class="skill"><div class="skill-top"><span class="name">PHP / MySQL</span><span class="lvl">[90%]</span></div><div class="bar"><i data-w="90" style="width:90%"></i></div></div>
+          <div class="skill"><div class="skill-top"><span class="name">JavaScript</span><span class="lvl">[85%]</span></div><div class="bar"><i data-w="85" style="width:85%"></i></div></div>
+          <div class="skill"><div class="skill-top"><span class="name">HTML / CSS / UI Design</span><span class="lvl">[88%]</span></div><div class="bar"><i data-w="88" style="width:88%"></i></div></div>
+          <div class="skill"><div class="skill-top"><span class="name">AI API Integration</span><span class="lvl">[92%]</span></div><div class="bar"><i data-w="92" style="width:92%"></i></div></div>
+          <div class="skill"><div class="skill-top"><span class="name">Social Media Automation</span><span class="lvl">[95%]</span></div><div class="bar"><i data-w="95" style="width:95%"></i></div></div>
+          <div class="skill"><div class="skill-top"><span class="name">SEO / Content Systems</span><span class="lvl">[86%]</span></div><div class="bar"><i data-w="86" style="width:86%"></i></div></div>
+        </div>
+        <div class="tags">
+          <span class="tag">REST APIs</span>
+          <span class="tag">OAuth</span>
+          <span class="tag">Cron Jobs</span>
+          <span class="tag">cPanel</span>
+          <span class="tag">Blogger</span>
+          <span class="tag">Pinterest API</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">Video Automation</span>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section id="projects" class="reveal">
+        <h2 class="sec-head"><span class="user">mithu</span><span class="at">@</span><span class="host">mithuroy</span><span class="at">:</span><span class="dir">~/projects</span><span class="at">$</span> <span class="cmd">ls -la</span></h2>
+        <hr class="sec-rule" />
+        <p class="comment">4 live systems found. all running in production.</p>
+        <div class="projects">
+          <article class="project">
+            <span class="file"><span class="perm">-rwxr-xr-x</span> prm-automation/</span>
+            <h3>PRM AUTOMATION</h3>
+            <p>AI social-media automation SaaS. Users connect their accounts; AI writes the script, creates the image and posts a hook daily across platforms — full content lives on the website to drive traffic. Scheduler, analytics dashboard, pricing plans and multi-user support.</p>
+            <div class="stack"><span>PHP</span><span>MySQL</span><span>AI APIs</span><span>OAuth</span><span>Cron</span></div>
+            <a class="run" href="https://automation.presentearningzone.com/" target="_blank" rel="noopener">$ ./run prm-automation →</a>
+          </article>
+
+          <article class="project">
+            <span class="file"><span class="perm">-rwxr-xr-x</span> vivid-glow-up/</span>
+            <h3>Vivid Glow Up</h3>
+            <p>Skincare, haircare &amp; beauty blog built for a USA / Canada / Australia audience. Two SEO posts a day, synced automatically to Pinterest, Instagram, Threads and X with matching visuals.</p>
+            <div class="stack"><span>Blogger</span><span>SEO</span><span>Pinterest</span><span>Automation</span></div>
+            <a class="run" href="https://vividglowup.blogspot.com" target="_blank" rel="noopener">$ ./run vivid-glow-up →</a>
+          </article>
+
+          <article class="project">
+            <span class="file"><span class="perm">-rwxr-xr-x</span> cozy-small-home/</span>
+            <h3>Cozy Small Home</h3>
+            <p>Home decor, storage and small-space living website with a fully custom theme. Grown mainly through Pinterest — 1000×1500 pins driving daily traffic back to the site.</p>
+            <div class="stack"><span>Custom Theme</span><span>HTML/CSS</span><span>Pinterest</span><span>SEO</span></div>
+            <a class="run" href="https://mycozysmallhome.blogspot.com/" target="_blank" rel="noopener">$ ./run cozy-small-home →</a>
+          </article>
+
+          <article class="project">
+            <span class="file"><span class="perm">-rwxr-xr-x</span> spike-story/</span>
+            <h3>Spike Story</h3>
+            <p>Story and article website on its own domain, built for fast reading and steady organic growth.</p>
+            <div class="stack"><span>Web</span><span>Content</span><span>SEO</span></div>
+            <a class="run" href="https://spikestory.com" target="_blank" rel="noopener">$ ./run spike-story →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TERMINAL ================= -->
+      <section id="terminal" class="reveal">
+        <h2 class="sec-head"><span class="user">mithu</span><span class="at">@</span><span class="host">mithuroy</span><span class="at">:</span><span class="dir">~</span><span class="at">$</span> <span class="cmd">./interactive_shell</span></h2>
+        <hr class="sec-rule" />
+        <p class="comment">this terminal is real. type <b>help</b> and press Enter — or tap a command below.</p>
+        <div class="window">
+          <div class="window-bar">
+            <div class="dots" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <span>guest@mithuroy.is-a.dev: ~ — bash</span>
+          </div>
+          <div class="term-body" id="term-body" aria-live="polite"></div>
+          <form class="term-input-row" id="term-form">
+            <span class="ps1"><span class="user">guest</span><span class="at">@</span><span class="host">mithuroy</span><span class="at">:~$</span></span>
+            <input id="term-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Terminal command input" placeholder="type a command..." />
+          </form>
+        </div>
+        <div class="quick" id="quick">
+          <button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="projects">projects</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="matrix">matrix</button>
+          <button type="button" data-cmd="clear">clear</button>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact" class="reveal">
+        <h2 class="sec-head"><span class="user">mithu</span><span class="at">@</span><span class="host">mithuroy</span><span class="at">:</span><span class="dir">~</span><span class="at">$</span> <span class="cmd">./contact --open</span></h2>
+        <hr class="sec-rule" />
+        <p class="comment">connection open. pick a channel:</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>[ main_system ]</h3>
+            <p>See my biggest build live — the AI automation platform, running right now.</p>
+            <a href="https://automation.presentearningzone.com/" target="_blank" rel="noopener">→ automation.presentearningzone.com</a><br />
+            <a href="https://mithuroy.is-a.dev" target="_blank" rel="noopener">→ mithuroy.is-a.dev (this portfolio)</a>
+          </div>
+          <div class="contact-card">
+            <h3>[ social_channels ]</h3>
+            <p>Follow the projects as they grow, day by day.</p>
+            <a href="https://facebook.com/vividglowup" target="_blank" rel="noopener">→ facebook.com/vividglowup</a><br />
+            <span style="color:var(--green-soft);font-size:13.5px">→ Pinterest @vividglowuppin · Instagram @vivid.glowup</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p><span class="g">mithu@mithuroy:~$</span> exit<br />
+        session closed. built with code, coffee &amp; automation — © <span id="year"></span> Mithu Roy · mithuroy.is-a.dev</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        /* ---------- matrix rain ---------- */
+        var canvas = document.getElementById("matrix");
+        var ctx = canvas.getContext("2d");
+        var glyphs = "アイウエオカキクケコサシスセソ0123456789ABCDEF<>/\\|#$%&@*+=;{}[]";
+        var cols, drops, rainOn = !reduced, rafId = null, last = 0;
+        function sizeCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          cols = Math.floor(canvas.width / 16);
+          drops = [];
+          for (var i = 0; i < cols; i++) drops[i] = Math.floor(Math.random() * -60);
+        }
+        function drawRain(t) {
+          if (!rainOn) return;
+          rafId = requestAnimationFrame(drawRain);
+          if (t - last < 55) return;
+          last = t;
+          ctx.fillStyle = "rgba(3,7,4,0.14)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.font = "15px 'JetBrains Mono', monospace";
+          for (var i = 0; i < cols; i++) {
+            var ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+            var x = i * 16, y = drops[i] * 16;
+            ctx.fillStyle = Math.random() < 0.06 ? "#c8ffd6" : "#1fae4a";
+            ctx.fillText(ch, x, y);
+            if (y > canvas.height && Math.random() > 0.976) drops[i] = 0;
+            drops[i]++;
+          }
+        }
+        sizeCanvas();
+        window.addEventListener("resize", sizeCanvas);
+        if (rainOn) rafId = requestAnimationFrame(drawRain);
+        function toggleRain() {
+          rainOn = !rainOn;
+          if (rainOn) { rafId = requestAnimationFrame(drawRain); }
+          else { cancelAnimationFrame(rafId); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+          return rainOn;
+        }
+
+        /* ---------- boot sequence ---------- */
+        var boot = document.getElementById("boot");
+        var bootLines = [
+          "[ OK ] kernel loaded ............ mithuroy_os v2.0",
+          "[ OK ] mounting /projects ....... 4 systems found",
+          "[ OK ] ai_automation.service .... running",
+          "[ OK ] connection established ... mithuroy.is-a.dev"
+        ];
+        if (reduced) {
+          boot.innerHTML = bootLines.map(function (l) { return l.replace("[ OK ]", '<span class="ok">[ OK ]</span>'); }).join("\n");
+        } else {
+          var bi = 0;
+          (function nextBoot() {
+            if (bi >= bootLines.length) return;
+            var line = bootLines[bi].replace("[ OK ]", '<span class="ok">[ OK ]</span>');
+            boot.innerHTML += (bi ? "\n" : "") + line;
+            bi++;
+            setTimeout(nextBoot, 260);
+          })();
+        }
+
+        /* ---------- typing roles ---------- */
+        var roles = [
+          "Mithu Roy",
+          "Full-Stack Developer",
+          "AI Automation Builder",
+          "SaaS Creator",
+          "I automate the boring stuff"
+        ];
+        var typed = document.getElementById("typed");
+        if (reduced) {
+          typed.textContent = roles[0];
+        } else {
+          var ri = 0, ci = 0, deleting = false;
+          (function type() {
+            var word = roles[ri];
+            ci += deleting ? -1 : 1;
+            typed.textContent = word.slice(0, ci);
+            var delay = deleting ? 34 : 68;
+            if (!deleting && ci === word.length) { delay = 1900; deleting = true; }
+            else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; delay = 380; }
+            setTimeout(type, delay);
+          })();
+        }
+
+        /* ---------- reveal + skill bars ---------- */
+        function fillBars(scope) {
+          scope.querySelectorAll(".bar i").forEach(function (bar) {
+            bar.style.width = bar.getAttribute("data-w") + "%";
+          });
+        }
+        var revealEls = document.querySelectorAll(".reveal");
+        if (reduced || !("IntersectionObserver" in window)) {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+          fillBars(document);
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.classList.remove("pre");
+              e.target.classList.add("in");
+              if (e.target.id === "skills") fillBars(e.target);
+              io.unobserve(e.target);
+            });
+          }, { threshold: 0.08 });
+          revealEls.forEach(function (el) {
+            /* sections always stay visible — nothing can render blank */
+            if (el.id === "skills") fillBars(el);
+            io.observe(el);
+          });
+          /* safety net: never leave a section hidden */
+          setTimeout(function () {
+            revealEls.forEach(function (el) { el.classList.remove("pre"); el.classList.add("in"); });
+            fillBars(document);
+          }, 4000);
+        }
+
+        /* ---------- interactive terminal ---------- */
+        var body = document.getElementById("term-body");
+        var form = document.getElementById("term-form");
+        var input = document.getElementById("term-input");
+        var history = [], hIdx = -1;
+
+        function print(html) {
+          var p = document.createElement("p");
+          p.className = "term-out";
+          p.innerHTML = html;
+          body.appendChild(p);
+          body.scrollTop = body.scrollHeight;
+        }
+        function esc(s) {
+          return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        var COMMANDS = {
+          help: function () {
+            print(
+              '<span class="g">available commands:</span>\n' +
+              '  <span class="c">whoami</span>    who is this developer\n' +
+              '  <span class="c">about</span>     short bio\n' +
+              '  <span class="c">skills</span>    list skill modules\n' +
+              '  <span class="c">projects</span>  list live projects\n' +
+              '  <span class="c">contact</span>   how to reach me\n' +
+              '  <span class="c">matrix</span>    toggle matrix rain\n' +
+              '  <span class="c">date</span>      current date &amp; time\n' +
+              '  <span class="c">echo</span>      echo &lt;text&gt;\n' +
+              '  <span class="c">clear</span>     clear the terminal'
+            );
+          },
+          whoami: function () {
+            print('<span class="g">Mithu Roy</span> — full-stack dev &amp; AI automation builder from Bangladesh.\n<span class="dim">uid=1000(mithuroy) groups=builders,automators,shippers · mithuroy.is-a.dev</span>');
+          },
+          about: function () {
+            print('I\'m Mithu Roy. I build web apps and AI automation systems that run on their own.\nMain build: <span class="g">PRM AUTOMATION</span> — AI writes, designs &amp; posts social content daily, hands-off.\nAlso running content sites grown with SEO + Pinterest automation.');
+          },
+          skills: function () {
+            print(
+              '<span class="g">skill modules loaded:</span>\n' +
+              '  PHP/MySQL ................ <span class="g">█████████░</span> 90%\n' +
+              '  JavaScript ............... <span class="g">████████░░</span> 85%\n' +
+              '  HTML/CSS/UI .............. <span class="g">█████████░</span> 88%\n' +
+              '  AI API Integration ....... <span class="g">█████████░</span> 92%\n' +
+              '  Social Automation ........ <span class="g">██████████</span> 95%\n' +
+              '  SEO / Content Systems .... <span class="g">█████████░</span> 86%'
+            );
+          },
+          projects: function () {
+            print(
+              '<span class="g">live projects:</span>\n' +
+              '  <span class="a">1.</span> PRM AUTOMATION   <a href="https://automation.presentearningzone.com/" target="_blank" rel="noopener">automation.presentearningzone.com</a>\n' +
+              '  <span class="a">2.</span> Vivid Glow Up    <a href="https://vividglowup.blogspot.com" target="_blank" rel="noopener">vividglowup.blogspot.com</a>\n' +
+              '  <span class="a">3.</span> Cozy Small Home  <a href="https://mycozysmallhome.blogspot.com/" target="_blank" rel="noopener">mycozysmallhome.blogspot.com</a>\n' +
+              '  <span class="a">4.</span> Spike Story      <a href="https://spikestory.com" target="_blank" rel="noopener">spikestory.com</a>'
+            );
+          },
+          contact: function () {
+            print(
+              '<span class="g">channels open:</span>\n' +
+              '  website    <a href="https://mithuroy.is-a.dev" target="_blank" rel="noopener">mithuroy.is-a.dev</a>\n' +
+              '  platform   <a href="https://automation.presentearningzone.com/" target="_blank" rel="noopener">automation.presentearningzone.com</a>\n' +
+              '  facebook   <a href="https://facebook.com/vividglowup" target="_blank" rel="noopener">facebook.com/vividglowup</a>\n' +
+              '  pinterest  @vividglowuppin\n' +
+              '  instagram  @vivid.glowup'
+            );
+          },
+          matrix: function () {
+            var on = toggleRain();
+            print(on ? '<span class="g">matrix rain: ON</span> — wake up, Neo...' : '<span class="dim">matrix rain: OFF</span>');
+          },
+          date: function () { print(esc(new Date().toString())); },
+          clear: function () { body.innerHTML = ""; },
+          sudo: function () { print('<span class="r">permission denied:</span> nice try. this incident will be reported to /dev/null'); },
+          hack: function () { print('<span class="a">access granted... just kidding.</span> I build systems, I don\'t break them. <span class="dim">type</span> <span class="c">projects</span> <span class="dim">to see what I\'ve built.</span>'); },
+          exit: function () { print('<span class="dim">there is no exit. only more code.</span>'); },
+          ls: function () { print('<span class="c">about.txt</span>  <span class="c">skills/</span>  <span class="c">projects/</span>  <span class="c">contact.sh</span>  <span class="dim">secret.txt</span>'); },
+          "cat secret.txt": function () { print('<span class="a">the secret:</span> automate everything, ship every day, never stop learning.'); }
+        };
+
+        function run(raw) {
+          var cmdLine = raw.trim();
+          print('<span class="g">guest</span><span class="dim">@</span><span class="c">mithuroy</span><span class="dim">:~$</span> ' + esc(cmdLine));
+          if (!cmdLine) return;
+          history.unshift(cmdLine); hIdx = -1;
+          var lower = cmdLine.toLowerCase();
+          if (lower.indexOf("echo ") === 0) { print(esc(cmdLine.slice(5))); return; }
+          if (lower.indexOf("sudo ") === 0) { COMMANDS.sudo(); return; }
+          var fn = COMMANDS[lower];
+          if (fn) fn();
+          else print('<span class="r">command not found:</span> ' + esc(cmdLine.split(" ")[0]) + ' <span class="dim">— type</span> <span class="c">help</span>');
+        }
+
+        print('<span class="g">Welcome to mithuroy.is-a.dev</span> <span class="dim">— Mithu Roy\'s terminal (tty1)</span>');
+        print('<span class="dim">Type</span> <span class="c">help</span> <span class="dim">to see available commands. Try</span> <span class="c">whoami</span><span class="dim">,</span> <span class="c">projects</span> <span class="dim">or</span> <span class="c">hack</span><span class="dim">.</span>');
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          run(input.value);
+          input.value = "";
+        });
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (hIdx < history.length - 1) { hIdx++; input.value = history[hIdx]; }
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (hIdx > 0) { hIdx--; input.value = history[hIdx]; }
+            else { hIdx = -1; input.value = ""; }
+          }
+        });
+        document.getElementById("quick").addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-cmd]");
+          if (!btn) return;
+          run(btn.getAttribute("data-cmd"));
+        });
+        body.addEventListener("click", function () { input.focus(); });
+      })();
+    </script>
+  </body>
+</html>
