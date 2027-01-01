@@ -1,288 +1,1214 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mithu Roy — Web Developer & Automation Builder</title>
-<meta name="description" content="Mithu Roy builds websites, web apps, Android apps from your website URL, and AI automation for your business.">
-<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-<style>
-:root{--bg:#fdfdfd;--text:#333;--main:#754ef9;--main-dark:#5b34d6;--white:#fdfdfd;--shadow:rgba(0,0,0,.18);--soft:#f3f0ff;--muted:#5c5c66}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
-html{font-size:62.5%;overflow-x:hidden;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text)}
-section{min-height:100vh;padding:10rem 7% 4rem}
-.header{position:fixed;top:0;left:0;width:100%;padding:2rem 7%;background:transparent;display:flex;align-items:center;z-index:100;transition:.3s}
-.header.sticky{background:var(--bg);box-shadow:0 .1rem 1rem var(--shadow)}
-.logo{font-size:2.5rem;color:var(--main);font-weight:700;text-decoration:none;margin-right:auto}
-.navbar a{position:relative;font-size:1.7rem;color:var(--white);font-weight:500;margin-right:3.5rem;text-decoration:none}
-.header.sticky .navbar a{color:var(--text)}
-.header.sticky .navbar a.active{color:var(--main)}
-.navbar a.active::before{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:.2rem;background:var(--white)}
-.header.sticky .navbar a.active::before{background:var(--main)}
-#menu-icon{font-size:3.6rem;color:var(--text);display:none;cursor:pointer}
-.btn{display:inline-block;padding:1.2rem 2.8rem;background:var(--main);border-radius:.6rem;box-shadow:0 .2rem .5rem var(--shadow);font-size:1.6rem;color:var(--white);letter-spacing:.1rem;font-weight:600;border:.2rem solid transparent;transition:.3s;text-decoration:none;cursor:pointer}
-.btn:hover{background:transparent;color:var(--main);border-color:var(--main)}
-.heading{font-size:4.5rem;text-align:center;margin-bottom:4rem}
-.heading span{color:var(--main)}
-.home{display:flex;align-items:center;position:relative;overflow:hidden}
-.home-content{max-width:46rem;z-index:2}
-.home-content h3{font-size:3.2rem;font-weight:700;line-height:1.2}
-.home-content h1{font-size:5.6rem;font-weight:700;margin-bottom:.8rem}
-.home-content p{font-size:1.7rem;line-height:1.6;color:var(--muted);margin-bottom:1.2rem}
-.term{font-family:Consolas,Menlo,monospace;background:#16161d;color:#4ade80;border-radius:.8rem;padding:1.2rem 1.6rem;font-size:1.4rem;margin:1.6rem 0 2.2rem;box-shadow:0 .5rem 1.5rem var(--shadow);max-width:44rem}
-.term .dim{color:#9ca3af}
-.social-media a{display:inline-flex;justify-content:center;align-items:center;width:4rem;height:4rem;background:transparent;border:.2rem solid var(--main);border-radius:50%;box-shadow:0 .2rem .5rem var(--shadow);font-size:2rem;color:var(--main);margin:1rem 1.2rem 2.4rem 0;transition:.3s;text-decoration:none}
-.social-media a:hover{background:var(--main);color:var(--white)}
-.profession-container{position:absolute;top:50%;right:0;transform:translateY(-50%);width:768px;height:768px;overflow:hidden;pointer-events:none}
-.profession-container .profession-box{position:absolute;top:0;right:0;width:768px;height:768px;border-radius:50%;display:flex;justify-content:center;align-items:center;animation:rotate 13s ease-out infinite}
-@keyframes rotate{0%,20%{transform:rotate(0deg)}25%,45%{transform:rotate(-90deg)}50%,70%{transform:rotate(-180deg)}75%,95%{transform:rotate(-270deg)}100%{transform:rotate(-360deg)}}
-.profession-box .profession{position:absolute;left:0;display:flex;align-items:center;flex-direction:column;color:var(--main);transform:rotate(calc(360deg/4*var(--i)));transform-origin:384px;background:var(--bg);padding:1.2rem 0}
-.profession-box .profession:nth-child(2),.profession-box .profession:nth-child(4){padding-bottom:2rem}
-.profession i{font-size:3.8rem}
-.profession h3{font-size:3.2rem;line-height:1;text-align:center;max-width:24rem}
-.profession-box .circle{width:560px;height:560px;border:.3rem solid var(--main);border-radius:50%}
-.profession-container .overlay{position:absolute;top:0;right:0;width:0;height:0;border-top:384px solid var(--main);border-right:384px solid var(--main);border-bottom:384px solid var(--main);border-left:384px solid transparent}
-.home-img{position:absolute;bottom:6rem;right:9rem;width:30rem;z-index:1}
-.home-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:2rem;border:.6rem solid #fff;box-shadow:0 1.5rem 3rem var(--shadow);display:block}
-.home-img .cap{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;background:rgba(22,22,29,.82);color:#fff;border-radius:1.2rem;padding:1.2rem 1.6rem;font-family:Consolas,Menlo,monospace;font-size:1.35rem;line-height:1.6}
-.home-img .cap b{color:#4ade80}
-.about{display:flex;justify-content:center;align-items:center;gap:5rem;min-height:auto}
-.about-img{flex:1;max-width:42rem}
-.about-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:2rem;box-shadow:0 1.2rem 2.6rem var(--shadow);display:block}
-.about-content{flex:1.2}
-.about-content h2{text-align:left;margin-bottom:1.6rem}
-.about-content h3{font-size:2.4rem;line-height:1.4;margin-bottom:1.4rem}
-.about-content p{font-size:1.65rem;line-height:1.7;color:var(--muted);margin-bottom:1.6rem}
-.facts{list-style:none;font-size:1.65rem;line-height:2.1;color:var(--muted);margin-bottom:2.2rem}
-.facts b{color:var(--text)}
-.services{min-height:auto}
-.services-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(24rem,1fr));gap:2.4rem}
-.services-box{background:var(--bg);padding:3rem 2.4rem;border-radius:1.6rem;box-shadow:0 .4rem 1.6rem var(--shadow);text-align:center;border-top:.5rem solid var(--main);transition:.3s;display:flex;flex-direction:column}
-.services-box:hover{transform:translateY(-.6rem)}
-.services-box i{font-size:6rem;color:var(--main)}
-.services-box h3{font-size:2.4rem;margin:1.2rem 0}
-.services-box p{font-size:1.55rem;line-height:1.65;color:var(--muted);flex:1}
-.services-box .btn{margin-top:2rem;align-self:center}
-.portfolio{background:var(--soft);min-height:auto}
-.portfolio-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(28rem,1fr));gap:2.4rem}
-.portfolio-box{position:relative;border-radius:1.6rem;overflow:hidden;box-shadow:0 .6rem 1.8rem var(--shadow);min-height:26rem;display:flex;align-items:flex-end;color:#fff;text-decoration:none}
-.portfolio-box .bg{position:absolute;inset:0}
-.p1 .bg{background:linear-gradient(150deg,#0f766e,#134e4a)}
-.p2 .bg{background:linear-gradient(150deg,#e11d63,#7f1d3d)}
-.p3 .bg{background:linear-gradient(150deg,#b45309,#78350f)}
-.p4 .bg{background:linear-gradient(150deg,#1d4ed8,#172554)}
-.portfolio-layer{position:relative;padding:2.6rem;background:linear-gradient(transparent,rgba(0,0,0,.55));width:100%}
-.portfolio-layer .tag{font-family:Consolas,Menlo,monospace;font-size:1.3rem;opacity:.9}
-.portfolio-layer h4{font-size:2.6rem;margin:.4rem 0}
-.portfolio-layer p{font-size:1.55rem;line-height:1.55;opacity:.95}
-.portfolio-layer .visit{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;background:#fff;color:var(--text);padding:.8rem 1.8rem;border-radius:3rem;font-size:1.45rem;font-weight:600}
-.contact{min-height:auto}
-.contact form{max-width:72rem;margin:0 auto;text-align:center}
-.contact .input-box{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.6rem}
-.contact .input-box input,.contact textarea,.contact select{width:100%;padding:1.5rem;font-size:1.6rem;color:var(--text);background:var(--soft);border-radius:.8rem;margin:.8rem 0;border:.15rem solid transparent;outline:none;font-family:inherit}
-.contact .input-box input,.contact .input-box select{flex:1 1 30rem;width:auto}
-.contact input:focus,.contact textarea:focus,.contact select:focus{border-color:var(--main)}
-.contact textarea{resize:none}
-.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.6rem;padding:2rem 7%;background:var(--text);color:var(--white)}
-.footer-text p{font-size:1.55rem}
-.footer-iconTop a{display:inline-flex;justify-content:center;align-items:center;padding:.8rem;background:var(--main);border-radius:.8rem;color:var(--white);text-decoration:none}
-.footer-iconTop a i{font-size:2.4rem}
-@media(max-width:1200px){html{font-size:55%}.profession-container{height:85.8rem}.profession-container .profession-box{right:-12rem;height:85.8rem}.profession-container .overlay{right:-9rem}.home-img{right:5rem;width:27rem}}
-@media(max-width:991px){.header{padding:2rem 4%}section{padding:10rem 4% 3rem}.footer{padding:2rem 4%}}
-@media(max-width:879px){
-.navbar a{color:var(--text)}
-#menu-icon{display:block}
-.navbar{position:absolute;top:100%;left:0;width:100%;padding:1rem 4%;background:var(--bg);border-top:.1rem solid rgba(0,0,0,.1);box-shadow:0 .5rem 1rem var(--shadow);display:none}
-.navbar.active{display:block}
-.navbar a{display:block;font-size:2rem;margin:2.4rem 0}
-.home{padding:12rem 4% 6rem;flex-direction:column;align-items:flex-start}
-.home-content{max-width:60rem}
-.profession-container{display:none}
-.home-img{position:relative;bottom:auto;right:auto;width:100%;max-width:40rem;margin-top:3.4rem}
-.about{flex-direction:column}
-.about-content h2{text-align:center}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mithu Roy — Web Developer & Automation Builder</title>
+
+    <!-- swiper css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+    <!-- box icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- custom css -->
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
 }
-@media(max-width:450px){html{font-size:50%}.home-content h1{font-size:4.6rem}.heading{font-size:3.8rem}}
+
+:root {
+    --bg-color: #fdfdfd;
+    --text-color: #333;
+    --main-color: #754ef9;
+    --white-color: #fdfdfd;
+    --shadow-color: rgba(0, 0, 0, .2);
+}
+
+*::selection {
+    background: var(--main-color);
+    color: var(--bg-color);
+}
+
+.dark-mode {
+    --bg-color: #0b061f;
+    --text-color: #fdfdfd;
+    --shadow-color: rgba(0, 0, 0, .7);
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 7%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    transition: .5s;
+}
+
+.header.sticky {
+    background: var(--bg-color);
+    box-shadow: 0 .1rem 1rem var(--shadow-color);
+}
+
+.logo {
+    font-size: 2.5rem;
+    color: var(--main-color);
+    font-weight: 600;
+    margin-right: auto;
+}
+
+.navbar a {
+    position: relative;
+    font-size: 1.7rem;
+    color: var(--white-color);
+    font-weight: 500;
+    margin-right: 3.5rem;
+}
+
+.header.sticky .navbar a {
+    color: var(--text-color);
+}
+
+.header.sticky .navbar a.active {
+    color: var(--main-color);
+}
+
+.navbar a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: .2rem;
+    background: var(--white-color);
+}
+
+.header.sticky .navbar a::before {
+    background: var(--main-color);
+    opacity: .7;
+}
+
+#darkMode-icon {
+    font-size: 2.4rem;
+    color: var(--white-color);
+    cursor: pointer;
+}
+
+.header.sticky #darkMode-icon {
+    color: var(--text-color);
+    opacity: .9;
+}
+
+#menu-icon {
+    font-size: 3.6rem;
+    color: var(--text-color);
+    display: none;
+}
+
+section {
+    min-height: 100vh;
+    padding: 10rem 7% 2rem;
+}
+
+.home {
+    display: flex;
+    align-items: center;
+}
+
+.home .home-content {
+    max-width: 44rem;
+}
+
+.home-content h3 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: .3;
+}
+
+.home-content h1 {
+    font-size: 5.6rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+
+.home-content p {
+    font-size: 1.6rem;
+}
+
+.home-content .social-media a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    background: transparent;
+    border: .2rem solid var(--main-color);
+    border-radius: 50%;
+    box-shadow: 0 .2rem .5rem var(--shadow-color);
+    font-size: 2rem;
+    color: var(--main-color);
+    margin: 2.5rem 1.5rem 3rem 0;
+    transition: .5s ease;
+}
+
+.home-content .social-media a:hover {
+    background: var(--main-color);
+    color: var(--white-color);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1.2rem 2.8rem;
+    background: var(--main-color);
+    border-radius: .6rem;
+    box-shadow: 0 .2rem .5rem var(--shadow-color);
+    font-size: 1.6rem;
+    color: var(--white-color);
+    letter-spacing: .1rem;
+    font-weight: 600;
+    border: .2rem solid transparent;
+    transition: .5s ease;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--main-color);
+    border-color: var(--main-color);
+}
+
+.home .profession-container {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.home .profession-container .profession-box {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 768px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: professionRotate 13s ease-out infinite;
+}
+
+@keyframes professionRotate {
+
+    0%,
+    20% {
+        transform: rotate(0deg);
+    }
+
+    25%,
+    45% {
+        transform: rotate(-90deg);
+    }
+
+    50%,
+    70% {
+        transform: rotate(-180deg);
+    }
+
+    75%,
+    95% {
+        transform: rotate(-270deg);
+    }
+
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+.home .profession-box .profession {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    color: var(--main-color);
+    transform: rotate(calc(360deg / 4 * var(--i)));
+    transform-origin: 384px;
+    background: var(--bg-color);
+    padding: 13px 0;
+}
+
+.home .profession-box .profession:nth-child(1) i {
+    margin-right: 15px;
+}
+
+.home .profession-box .profession:nth-child(2),
+.home .profession-box .profession:nth-child(4) {
+    padding-bottom: 20px;
+}
+
+.home .profession i {
+    font-size: 3.8rem;
+}
+
+.home .profession h3 {
+    font-size: 3.2rem;
+    line-height: 1;
+    font-weight: 600;
+}
+
+.home .profession-box .circle {
+    width: 560px;
+    height: 560px;
+    border: 3px solid var(--main-color);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.home .profession-container .overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-top: 50vh solid var(--main-color);
+    border-right: 384px solid var(--main-color);
+    border-bottom: 50vh solid var(--main-color);
+    border-left: 384px solid transparent;
+}
+
+.home-img img {
+    position: absolute;
+    bottom: 0;
+    right: 40px;
+    pointer-events: none;
+    max-width: 480px;
+    max-height: 100vh;
+}
+
+span {
+    color: var(--main-color);
+}
+
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+}
+
+.about-img img {
+    width: 40vw;
+}
+
+.heading {
+    font-size: 4.5rem;
+    text-align: center;
+}
+
+.about-content h2 {
+    text-align: left;
+    line-height: 1.2;
+}
+
+.about-content h3 {
+    font-size: 2rem;
+}
+
+.about-content p {
+    font-size: 1.6rem;
+    margin: 2rem 0 3rem;
+}
+
+.services {
+    min-height: auto;
+    padding-bottom: 10rem;
+}
+
+.services h2 {
+    margin-bottom: 5rem;
+}
+
+.services .services-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.services-container .services-box {
+    flex: 1 1 30rem;
+    background: var(--bg-color);
+    padding: 3rem 2rem 4rem;
+    border-radius: 2rem;
+    box-shadow: 0 .1rem .5rem var(--shadow-color);
+    text-align: center;
+    border-top: .6rem solid var(--main-color);
+    border-bottom: .6rem solid var(--main-color);
+    transition: .5s ease;
+}
+
+.services-container .services-box:hover {
+    box-shadow: 0 .1rem 2rem var(--shadow-color);
+    transform: scale(1.02);
+}
+
+.services-box i {
+    font-size: 7rem;
+    color: var(--main-color);
+}
+
+.services-box h3 {
+    font-size: 2.6rem;
+    transition: .5s ease;
+}
+
+.services-box:hover h3 {
+    color: var(--main-color);
+}
+
+.services-box p {
+    font-size: 1.6rem;
+    margin: 1rem 0 3rem;
+}
+
+.portfolio {
+    min-height: auto;
+    padding-bottom: 10rem;
+}
+
+.portfolio h2 {
+    margin-bottom: 4rem;
+}
+
+.portfolio .portfolio-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.portfolio-container .portfolio-box {
+    position: relative;
+    display: flex;
+    border-radius: 2rem;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, .1);
+    overflow: hidden;
+}
+
+.portfolio-box img {
+    width: 100%;
+    transition: .5s ease;
+}
+
+.portfolio-box:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-box .portfolio-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, .1), var(--main-color));
+    color: var(--white-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 4rem;
+    opacity: 0;
+    transition: .5s ease;
+}
+
+.portfolio-box:hover .portfolio-layer {
+    opacity: 1;
+}
+
+.portfolio-layer h4 {
+    font-size: 3rem;
+}
+
+.portfolio-layer p {
+    font-size: 1.6rem;
+    margin: .3rem 0 1rem;
+}
+
+.portfolio-layer a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 5rem;
+    height: 5rem;
+    background: var(--white-color);
+    border-radius: 50%;
+}
+
+.portfolio-layer a i {
+    font-size: 2rem;
+    color: #333;
+}
+
+.testimonial-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    padding: 5rem 1rem;
+}
+
+.testimonial-container .testimonial-wrapper {
+    position: relative;
+    max-width: 90rem;
+    width: 100%;
+    padding: 5rem;
+}
+
+.testimonial-wrapper .testimonial-box {
+    padding: 1rem;
+    border-radius: 2rem;
+    overflow: hidden;
+}
+
+.testimonial-content .testimonial-slide {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background: var(--bg-color);
+    border-radius: 2rem;
+    box-shadow: 0 .1rem .5rem var(--shadow-color);
+    padding: 3rem 5rem;
+    border-top: .8rem solid var(--main-color);
+    border-bottom: .8rem solid var(--main-color);
+}
+
+.testimonial-slide img {
+    width: 14rem;
+    height: 14rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: .5rem solid var(--bg-color);
+    outline: .5rem solid var(--main-color);
+}
+
+.testimonial-slide h3 {
+    font-size: 2.5rem;
+    margin: 2rem 0;
+}
+
+.testimonial-slide p {
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.testimonial-box .swiper-button-next,
+.testimonial-box .swiper-button-prev {
+    color: var(--main-color);
+}
+
+.testimonial-box .swiper-button-next {
+    right: 0;
+}
+
+.testimonial-box .swiper-button-prev {
+    left: 0;
+}
+
+.testimonial-box .swiper-pagination-bullet {
+    background: rgba(0, 0, 0, .8);
+}
+
+.testimonial-box .swiper-pagination-bullet-active {
+    background: var(--main-color);
+}
+
+.contact {
+    min-height: auto;
+    padding-bottom: 7rem;
+}
+
+.contact h2 {
+    margin-bottom: 3rem;
+}
+
+.contact form {
+    max-width: 70rem;
+    margin: 1rem auto;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.contact form .input-box {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.contact form .input-box input,
+.contact form textarea {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border-radius: .8rem;
+    margin: .7rem 0;
+    box-shadow: 0 .1rem .5rem var(--shadow-color);
+}
+
+.contact form .input-box input {
+    width: 49%;
+}
+
+.contact form textarea {
+    resize: none;
+}
+
+.contact form .btn {
+    margin-top: 2rem;
+    cursor: pointer;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 2rem 7%;
+    background: var(--main-color);
+}
+
+.footer-text p {
+    font-size: 1.6rem;
+    color: var(--white-color);
+}
+
+.footer-iconTop a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: .8rem;
+    background: var(--white-color);
+    border-radius: .8rem;
+    border: .2rem solid var(--main-color);
+    outline: .2rem solid transparent;
+    transition: .5s ease;
+}
+
+.footer-iconTop a:hover {
+    outline-color: var(--white-color);
+}
+
+.footer-iconTop a i {
+    font-size: 2.4rem;
+    color: #333;
+}
+
+
+/* BREAKPOINTS */
+@media (max-width: 1200px) {
+    html {
+        font-size: 55%;
+    }
+
+    .home .profession-container .profession-box {
+        right: -10%;
+    }
+
+    .home .profession-container .overlay {
+        right: -6%;
+    }
+
+    .home-img img {
+        right: 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .home .profession-container .profession-box {
+        right: -15%;
+    }
+
+    .home-img img {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .header {
+        padding: 2rem 3%;
+    }
+
+    section {
+        padding: 10rem 3% 2rem;
+    }
+
+    .home .profession-container .profession-box {
+        right: -20%;
+    }
+
+    .home .profession-container .overlay {
+        right: -12%;
+    }
+
+    .home-img img {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 991px) {
+
+    .navbar a:nth-child(1) {
+        color: var(--main-color);
+    }
+
+    .navbar a.active::before {
+        background: var(--main-color);
+        opacity: .7;
+    }
+
+    .home .home-content {
+        max-width: 50rem;
+    }
+
+    .home .profession-container .profession-box {
+        right: -35%;
+    }
+
+    .home .profession-container .overlay {
+        right: -30%;
+    }
+
+    .home-img img {
+        display: none;
+    }
+
+    .footer {
+        padding: 2rem 3%;
+    }
+}
+
+@media (max-width: 896px) {
+    .navbar a:nth-child(2) {
+        color: var(--main-color);
+    }
+
+    .home .profession-container .profession-box {
+        right: -50%;
+    }
+
+    .home .profession-container .overlay {
+        right: -43%;
+    }
+}
+
+@media (max-width: 879px) {
+    .portfolio .portfolio-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 780px) {
+    .navbar a:nth-child(2) {
+        color: var(--white-color);
+    }
+}
+
+@media (max-width: 768px) {
+    #menu-icon {
+        display: block;
+    }
+
+    #darkMode-icon {
+        position: absolute;
+        right: 7rem;
+        font-size: 2.6rem;
+        color: var(--text-color);
+        margin-bottom: .1rem;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1rem 3%;
+        background: var(--bg-color);
+        border-top: .1rem solid rgba(0, 0, 0, .2);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+        display: none;
+    }
+
+    .navbar.active {
+        display: block;
+    }
+
+    .navbar a {
+        display: block;
+        font-size: 2rem;
+        margin: 3rem 0;
+        color: var(--text-color);
+    }
+
+    .navbar a:nth-child(1),
+    .navbar a:nth-child(2) {
+        color: var(--text-color);
+    }
+
+    .navbar a.active {
+        color: var(--main-color);
+    }
+
+    .navbar a::before {
+        display: none;
+    }
+
+    .home {
+        padding: 0 3% 23rem;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .home-content h3 {
+        font-size: 2.6rem;
+    }
+
+    .home-content h1 {
+        font-size: 5rem;
+    }
+
+    .home-content .social-media a {
+        margin: 2.5rem .75rem 3rem;
+    }
+
+    .home .profession-container {
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .home .profession-container .profession-box {
+        position: fixed;
+        top: 450px;
+        left: 0;
+        width: 100%;
+    }
+
+    .home .profession-box .profession {
+        padding: 0 13px;
+        left: auto;
+        transform-origin: 0;
+    }
+
+    .home .profession-box .profession:nth-child(1) {
+        transform: rotate(-90deg) translate(-120px, -210px);
+    }
+
+    .home .profession-box .profession:nth-child(1) i {
+        margin-right: 0;
+    }
+
+    .home .profession-box .profession:nth-child(2) {
+        transform: rotate(0deg) translate(0, -325px);
+    }
+
+    .home .profession-box .profession:nth-child(3) {
+        transform: rotate(90deg) translate(-115px, -450px);
+    }
+
+    .home .profession-box .profession:nth-child(4) {
+        transform: rotate(180deg) translate(-220px, -325px);
+    }
+
+    .home .profession-box .circle {
+        position: fixed;
+        width: 670px;
+        height: 670px;
+        z-index: -1;
+    }
+
+    .home .profession-container .overlay {
+        position: fixed;
+        top: 70rem;
+        left: 50%;
+        right: 0;
+        transform: rotate(90deg) translate(-50%, 50%) scaleY(3);
+        border-width: 23.9rem;
+    }
+
+    .about {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .about-content h2 {
+        text-align: center;
+    }
+
+    .about-img img {
+        width: 70vw;
+        margin-top: -2rem;
+    }
+
+    .testimonial-container .testimonial-wrapper {
+        padding: 5rem 0;
+    }
+
+    .testimonial-content .testimonial-slide {
+        padding: 3rem 2rem;
+    }
+
+    .testimonial-box .swiper-button-next,
+    .testimonial-box .swiper-button-prev {
+        display: none;
+    }
+}
+
+@media (max-width: 580px) {
+    .portfolio .portfolio-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    html {
+        font-size: 50%;
+    }
+
+    #darkMode-icon {
+        right: 6rem;
+    }
+
+    .home .profession-box .profession:nth-child(1) {
+        transform: rotate(-90deg) translate(-110px, -220px);
+    }
+
+    .home .profession-box .profession:nth-child(2) {
+        transform: rotate(0deg) translate(5px, -325px);
+    }
+
+    .home .profession-box .profession:nth-child(3) {
+        transform: rotate(90deg) translate(-105px, -440px);
+    }
+
+    .home .profession-box .profession:nth-child(4) {
+        transform: rotate(180deg) translate(-210px, -325px);
+    }
+
+    .home .profession-container .overlay {
+        top: 80rem;
+    }
+
+    .contact form .input-box input {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column-reverse;
+    }
+
+    .footer p {
+        text-align: center;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 365px) {
+    .about-img img {
+        width: 90vw;
+    }
+}
+
+@media (max-width: 315px) {
+    .home-content h1 {
+        font-size: 4.5rem;
+    }
+}
+img {
+    border-radius: 20px;
+}
+.home-img img,.about-img img{object-fit:cover;object-position:top;border-radius:2rem}
 </style>
 </head>
+
 <body>
-<header class="header">
-  <a href="#home" class="logo">Mithu Roy.</a>
-  <nav class="navbar">
-    <a href="#home" class="active">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="bx bx-menu" id="menu-icon"></div>
-</header>
 
-<section class="home" id="home">
-  <div class="home-content">
-    <h3>Hello, I am</h3>
-    <h1>Mithu Roy</h1>
-    <p>I build websites, web apps and automation for businesses — and I turn your website into an Android app that stays in real-time sync with every update you make.</p>
-    <div class="term"><span class="dim">$</span> whoami<br>mithu roy — web developer &amp; automation builder</div>
-    <div class="social-media">
-      <a href="https://github.com/dmmithuroy" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-      <a href="https://www.facebook.com/vividglowup" target="_blank" rel="noopener" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+    <!-- header design -->
+    <header class="header">
+        <a href="#home" class="logo">Mithu Roy.</a>
+
+        <nav class="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="bx bx-moon" id="darkMode-icon"></div>
+
+        <div class="bx bx-menu" id="menu-icon"></div>
+    </header>
+
+    <!-- home section design -->
+    <section class="home" id="home">
+        <div class="home-content">
+            <h3>Hello, I am</h3>
+            <h1>Mithu Roy</h1>
+            <p>
+                I build websites, web apps and automation for businesses — and I turn your website into an Android app that stays in real-time sync with every update.
+            </p>
+            <p>I run my own live products every day: an AI automation platform and content websites. When I build for you, I use what already works on my own business.</p>
+
+            <div class="social-media">
+                <a href="https://www.facebook.com/vividglowup" target="_blank" rel="noopener"><i class='bx bxl-facebook'></i></a>
+                <a href="https://github.com/dmmithuroy" target="_blank" rel="noopener"><i class='bx bxl-github'></i></a>
+                <a href="https://www.instagram.com/vivid.glowup" target="_blank" rel="noopener"><i class='bx bxl-instagram-alt'></i></a>
+                <a href="#contact"><i class='bx bx-envelope'></i></a>
+            </div>
+
+            <a href="#contact" class="btn">Start a Project</a>
+        </div>
+
+        <div class="profession-container">
+            <div class="profession-box">
+                <div class="profession" style="--i:0;">
+                    <i class='bx bx-code-alt'></i>
+                    <h3>Web Developer</h3>
+                </div>
+                <div class="profession" style="--i:1;">
+                    <i class='bx bx-bot'></i>
+                    <h3>Automation Builder</h3>
+                </div>
+                <div class="profession" style="--i:2;">
+                    <i class='bx bx-window-alt'></i>
+                    <h3>Web App Builder</h3>
+                </div>
+                <div class="profession" style="--i:3;">
+                    <i class='bx bxl-android'></i>
+                    <h3>Android App Builder</h3>
+                </div>
+
+                <div class="circle"></div>
+            </div>
+
+            <div class="overlay"></div>
+        </div>
+
+        <div class="home-img">
+            <img src="mithu.png" alt="">
+        </div>
+    </section>
+
+    <!-- about section design -->
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="mithu.png" alt="">
+        </div>
+
+        <div class="about-content">
+            <h2 class="heading">About <span>Me</span></h2>
+            <h3>Hi, I am Mithu Roy — a web developer and automation builder from Bangladesh.</h3>
+            <p>I build websites, web apps and automation systems, and I turn client websites into Android apps with Android Studio. Update the website, and the app updates automatically in real time.</p>
+            <p>I use the same systems on my own live projects every day — an AI social-media automation platform and content websites publishing daily. So your project gets what already works, not experiments.</p>
+            <a href="#portfolio" class="btn">See My Work</a>
+        </div>
+    </section>
+
+    <!-- services section design -->
+    <section class="services" id="services">
+        <h2 class="heading">My <span>Services</span></h2>
+
+        <div class="services-container">
+            <div class="services-box"><i class='bx bx-bot'></i><h3>Automation Services</h3><p>AI automation for your business — auto social-media posting and daily workflows done without manual work.</p><a href="#contact" class="btn">Order Now</a></div>
+            <div class="services-box"><i class='bx bx-code-alt'></i><h3>Website Building</h3><p>Fast, responsive business websites that look professional on phone and computer and turn visitors into customers.</p><a href="#contact" class="btn">Order Now</a></div>
+            <div class="services-box"><i class='bx bx-window-alt'></i><h3>Web App Building</h3><p>Custom web apps with dashboards, user accounts and real features, built around how your business works.</p><a href="#contact" class="btn">Order Now</a></div>
+            <div class="services-box"><i class='bx bxl-android'></i><h3>Android App from Your Website</h3><p>Your website URL becomes a real Android app. Website updates sync to the app automatically in real time.</p><a href="#contact" class="btn">Order Now</a></div>
+        </div>
+    </section>
+
+    <!-- portfolio section design -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="heading">Latest <span>Project</span></h2>
+
+        <div class="portfolio-container">
+<div class="portfolio-box"><img src="mithu.png" alt="Mithu Roy" style="width:100%;height:100%;min-height:26rem;object-fit:cover;object-position:center 20%;display:block"><div class="portfolio-layer"><h4>PRM AUTOMATION</h4><p>AI platform that writes, designs and auto-posts content to social accounts daily.</p><a href="https://automation.presentearningzone.com/" target="_blank" rel="noopener"><i class='bx bx-link-external'></i></a></div></div>
+<div class="portfolio-box"><img src="mithu.png" alt="Mithu Roy" style="width:100%;height:100%;min-height:26rem;object-fit:cover;object-position:center 35%;display:block"><div class="portfolio-layer"><h4>Vivid Glow Up</h4><p>Skincare blog for an international audience, publishing daily with SEO and social promotion.</p><a href="https://vividglowup.blogspot.com" target="_blank" rel="noopener"><i class='bx bx-link-external'></i></a></div></div>
+<div class="portfolio-box"><img src="mithu.png" alt="Mithu Roy" style="width:100%;height:100%;min-height:26rem;object-fit:cover;object-position:30% 25%;display:block"><div class="portfolio-layer"><h4>Cozy Small Home</h4><p>Home and small-space living website grown through Pinterest with daily posts and pins.</p><a href="https://mycozysmallhome.blogspot.com/" target="_blank" rel="noopener"><i class='bx bx-link-external'></i></a></div></div>
+<div class="portfolio-box"><img src="mithu.png" alt="Mithu Roy" style="width:100%;height:100%;min-height:26rem;object-fit:cover;object-position:70% 25%;display:block"><div class="portfolio-layer"><h4>Spike Story</h4><p>Article website built and maintained end to end, from design to daily content.</p><a href="https://spikestory.com" target="_blank" rel="noopener"><i class='bx bx-link-external'></i></a></div></div>
+<div class="portfolio-box"><img src="mithu.png" alt="Mithu Roy" style="width:100%;height:100%;min-height:26rem;object-fit:cover;object-position:center 15%;display:block"><div class="portfolio-layer"><h4>Automation Systems</h4><p>Daily auto-posting and content workflows running on my own products right now.</p><a href="#services" target="_blank" rel="noopener"><i class='bx bx-link-external'></i></a></div></div>
+<div class="portfolio-box"><img src="mithu.png" alt="Mithu Roy" style="width:100%;height:100%;min-height:26rem;object-fit:cover;object-position:center 45%;display:block"><div class="portfolio-layer"><h4>Website to Android App</h4><p>Your website as an Android app, always in real-time sync with every update.</p><a href="#contact" target="_blank" rel="noopener"><i class='bx bx-link-external'></i></a></div></div>
+</div>
+    </section>
+
+    <!-- testimonial design -->
+    <div class="testimonial-container">
+        <h2 class="heading">Why Work <span>With Me</span></h2>
+
+        <div class="testimonial-wrapper">
+            <div class="testimonial-box mySwiper">
+                <div class="testimonial-content swiper-wrapper">
+                    <div class="testimonial-slide swiper-slide"><img src="mithu.png" alt="Mithu Roy"><h3>Real live projects</h3><p>Everything in my portfolio is live on the internet right now. You can open each project and see the real work before you order.</p></div>
+                    <div class="testimonial-slide swiper-slide"><img src="mithu.png" alt="Mithu Roy"><h3>Built for orders</h3><p>Clean design, fast loading and clear contact options — your website will be made to turn visitors into customers.</p></div>
+                    <div class="testimonial-slide swiper-slide"><img src="mithu.png" alt="Mithu Roy"><h3>Support after delivery</h3><p>I maintain my own products daily, and I support client work the same way after launch.</p></div>
+                </div>
+
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
     </div>
-    <a href="#contact" class="btn">Start a Project</a>
-  </div>
 
-  <div class="profession-container" aria-hidden="true">
-    <div class="profession-box">
-      <div class="profession" style="--i:0;"><i class="bx bx-code-alt"></i><h3>Web Developer</h3></div>
-      <div class="profession" style="--i:1;"><i class="bx bx-bot"></i><h3>Automation Builder</h3></div>
-      <div class="profession" style="--i:2;"><i class="bx bx-window-alt"></i><h3>Web App Builder</h3></div>
-      <div class="profession" style="--i:3;"><i class="bx bxl-android"></i><h3>Android App Builder</h3></div>
-      <div class="circle"></div>
-    </div>
-    <div class="overlay"></div>
-  </div>
+    <!-- contact section design -->
+    <section class="contact" id="contact">
+        <h2 class="heading">Contact <span>Me!</span></h2>
 
-  <div class="home-img">
-    <img src="mithu.png" alt="Mithu Roy">
-    <div class="cap"><b>mithu@dev</b> — websites, web apps,<br>automation &amp; Android apps</div>
-  </div>
-</section>
+        <form id="brief-form">
+            <div class="input-box">
+                <input type="text" id="f-name" placeholder="Your Name" required>
+                <input type="text" id="f-service" placeholder="Service You Want" required>
+            </div>
+            <div class="input-box">
+                <input type="text" id="f-budget" placeholder="Your Budget (optional)">
+                <input type="text" id="f-site" placeholder="Your Website URL (if any)">
+            </div>
+            <textarea id="f-msg" cols="30" rows="10" placeholder="Tell me about your project" required></textarea>
+            <input type="submit" value="Copy Message & Contact Me" class="btn"><p id="copied" style="display:none;font-size:1.6rem;margin-top:1.6rem;color:var(--main-color);font-weight:600">Message copied. Paste it to me on Facebook or GitHub.</p>
+        </form>
+    </section>
 
-<section class="about" id="about">
-  <div class="about-img"><img src="mithu.png" alt="Mithu Roy"></div>
-  <div class="about-content">
-    <h2 class="heading">About <span>Me</span></h2>
-    <h3>I build the tools I use every day — then I build them for clients.</h3>
-    <p>I run my own live products: an AI social-media automation platform, content websites that publish every day, and the systems behind them. That means when I build for you, I am not guessing — I use the same approach on my own business first.</p>
-    <p>Need a website, a web app, an Android app for your website, or automation that saves you hours every week? Tell me what you want to achieve, and I will build it clean, fast and ready to grow.</p>
-    <ul class="facts">
-      <li><b>Based in:</b> Bangladesh</li>
-      <li><b>Work:</b> Websites, web apps, Android apps, automation</li>
-      <li><b>Live projects:</b> 4 and growing</li>
-      <li><b>GitHub:</b> @dmmithuroy</li>
-    </ul>
-    <a href="#portfolio" class="btn">See My Work</a>
-  </div>
-</section>
+    <!-- footer design -->
+    <footer class="footer">
+        <div class="footer-text">
+            <p>Copyright &copy; 2027 Mithu Roy | All Rights Reserved.</p>
+        </div>
 
-<section class="services" id="services">
-  <h2 class="heading">My <span>Services</span></h2>
-  <div class="services-container">
-    <div class="services-box">
-      <i class="bx bx-bot"></i>
-      <h3>Automation Services</h3>
-      <p>AI-powered automation for your business — auto social-media posting, content workflows and repetitive tasks done for you, every day, without manual work.</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
-    <div class="services-box">
-      <i class="bx bx-code-alt"></i>
-      <h3>Website Building</h3>
-      <p>A fast, responsive business website that looks professional on phone and computer, loads quickly, and turns visitors into customers.</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
-    <div class="services-box">
-      <i class="bx bx-window-alt"></i>
-      <h3>Web App Building</h3>
-      <p>Custom web applications with dashboards, user accounts and real features — built around exactly how your business works.</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
-    <div class="services-box">
-      <i class="bx bxl-android"></i>
-      <h3>Android App from Your Website</h3>
-      <p>I turn your website URL into a real Android app with Android Studio. Update your website and the app updates automatically in real time — no reinstall, ever.</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
-  </div>
-</section>
+        <div class="footer-iconTop">
+            <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
+        </div>
+    </footer>
 
-<section class="portfolio" id="portfolio">
-  <h2 class="heading">Latest <span>Projects</span></h2>
-  <div class="portfolio-container">
-    <a class="portfolio-box p1" href="https://automation.presentearningzone.com/" target="_blank" rel="noopener">
-      <div class="bg"></div>
-      <div class="portfolio-layer">
-        <div class="tag">// ai automation platform</div>
-        <h4>PRM AUTOMATION</h4>
-        <p>Multi-user AI platform that writes, designs and auto-posts content to connected social accounts every day.</p>
-        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
-      </div>
-    </a>
-    <a class="portfolio-box p2" href="https://vividglowup.blogspot.com" target="_blank" rel="noopener">
-      <div class="bg"></div>
-      <div class="portfolio-layer">
-        <div class="tag">// content website</div>
-        <h4>Vivid Glow Up</h4>
-        <p>Skincare and haircare blog for an international audience, publishing daily with full SEO and social promotion.</p>
-        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
-      </div>
-    </a>
-    <a class="portfolio-box p3" href="https://mycozysmallhome.blogspot.com/" target="_blank" rel="noopener">
-      <div class="bg"></div>
-      <div class="portfolio-layer">
-        <div class="tag">// content website</div>
-        <h4>Cozy Small Home</h4>
-        <p>Home decor and small-space living website grown through Pinterest, with daily posts and pins.</p>
-        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
-      </div>
-    </a>
-    <a class="portfolio-box p4" href="https://spikestory.com" target="_blank" rel="noopener">
-      <div class="bg"></div>
-      <div class="portfolio-layer">
-        <div class="tag">// article website</div>
-        <h4>Spike Story</h4>
-        <p>Article publishing website built and maintained end to end, from design to daily content operations.</p>
-        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
-      </div>
-    </a>
-  </div>
-</section>
 
-<section class="contact" id="contact">
-  <h2 class="heading">Contact <span>Me!</span></h2>
-  <form id="brief-form">
-    <div class="input-box">
-      <input type="text" id="f-name" placeholder="Your Name" required>
-      <select id="f-service" required>
-        <option value="">Select a service</option>
-        <option>Automation Services</option>
-        <option>Website Building</option>
-        <option>Web App Building</option>
-        <option>Android App from My Website</option>
-      </select>
-    </div>
-    <textarea id="f-msg" cols="30" rows="8" placeholder="Tell me about your project — what do you want to build?" required></textarea>
-    <input type="submit" value="Copy Message & Contact Me" class="btn">
-    <p id="copied" style="display:none;font-size:1.55rem;margin-top:1.6rem;color:var(--main);font-weight:600">Message copied. Now paste it to me on Facebook or GitHub — links are at the top of this page.</p>
-  </form>
-</section>
+    <!-- scroll reveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
 
-<footer class="footer">
-  <div class="footer-text"><p>Copyright &copy; 2027 Mithu Roy | All Rights Reserved.</p></div>
-  <div class="footer-iconTop"><a href="#home" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a></div>
-</footer>
+    <!-- swiper js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
 
-<script>
-let menuIcon=document.querySelector('#menu-icon'),navbar=document.querySelector('.navbar');
-menuIcon.onclick=()=>{menuIcon.classList.toggle('bx-x');navbar.classList.toggle('active')};
-let sections=document.querySelectorAll('section'),navLinks=document.querySelectorAll('header nav a');
-window.onscroll=()=>{
-  sections.forEach(sec=>{
-    let top=window.scrollY,offset=sec.offsetTop-150,height=sec.offsetHeight,id=sec.getAttribute('id');
-    if(top>=offset&&top<offset+height){navLinks.forEach(l=>l.classList.remove('active'));let a=document.querySelector('header nav a[href*='+id+']');if(a)a.classList.add('active')}
-  });
-  document.querySelector('.header').classList.toggle('sticky',window.scrollY>100);
-  menuIcon.classList.remove('bx-x');navbar.classList.remove('active');
+    <!-- custom js -->
+    <script>
+/*========== menu icon navbar ==========*/
+let menuIcon = document.querySelector('#menu-icon');
+let navbar = document.querySelector('.navbar');
+
+menuIcon.onclick = () => {
+    menuIcon.classList.toggle('bx-x');
+    navbar.classList.toggle('active');
 };
-document.getElementById('brief-form').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const name=document.getElementById('f-name').value.trim();
-  const service=document.getElementById('f-service').value;
-  const msg=document.getElementById('f-msg').value.trim();
-  const text='Hello Mithu, I am '+name+'. I want: '+service+'. '+msg;
-  try{await navigator.clipboard.writeText(text)}catch(err){}
-  document.getElementById('copied').style.display='block';
+
+
+/*========== scroll sections active link ==========*/
+let sections = document.querySelectorAll('section');
+let navLinks = document.querySelectorAll('header nav a');
+
+window.onscroll = () => {
+    sections.forEach(sec => {
+        let top = window.scrollY;
+        let offset = sec.offsetTop - 150;
+        let height = sec.offsetHeight;
+        let id = sec.getAttribute('id');
+
+        if(top >= offset && top < offset + height) {
+            navLinks.forEach(links => {
+                links.classList.remove('active');
+                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+            });
+        };
+    });
+
+
+/*========== sticky navbar ==========*/
+let header = document.querySelector('.header');
+
+header.classList.toggle('sticky', window.scrollY > 100);
+
+
+/*========== remove menu icon navbar when click navbar link (scroll) ==========*/
+menuIcon.classList.remove('bx-x');
+navbar.classList.remove('active');
+
+};
+
+
+/*========== swiper ==========*/
+var swiper = new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    spaceBetween: 50,
+    loop: true,
+    grabCursor: true,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
 });
+
+
+/*========== dark light mode ==========*/
+let darkModeIcon = document.querySelector('#darkMode-icon');
+
+darkModeIcon.onclick = () => {
+    darkModeIcon.classList.toggle('bx-sun');
+    document.body.classList.toggle('dark-mode');
+};
+
+
+/*========== scroll reveal ==========*/
+ScrollReveal({
+    // reset: true,
+    distance: '80px',
+    duration: 2000,
+    delay: 200
+});
+
+ScrollReveal().reveal('.home-content, .heading', { origin: 'top' });
+ScrollReveal().reveal('.home-img img, .services-container, .portfolio-box, .testimonial-wrapper, .contact form', { origin: 'bottom' });
+ScrollReveal().reveal('.home-content h1, .about-img img', { origin: 'left' });
+ScrollReveal().reveal('.home-content h3, .home-content p, .about-content', { origin: 'right' });
 </script>
-</body>
+<script>document.getElementById('brief-form').addEventListener('submit',async e=>{e.preventDefault();const t='Hello Mithu, I am '+document.getElementById('f-name').value+'. I want: '+document.getElementById('f-service').value+'. Budget: '+document.getElementById('f-budget').value+'. Website: '+document.getElementById('f-site').value+'. '+document.getElementById('f-msg').value;try{await navigator.clipboard.writeText(t)}catch(err){}document.getElementById('copied').style.display='block'});</script></body>
+
 </html>
