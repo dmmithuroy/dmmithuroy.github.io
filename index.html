@@ -579,7 +579,6 @@ span {
 }
 
 .contact form .input-box input,
-.contact form .input-box select,
 .contact form textarea {
     width: 100%;
     padding: 1.5rem;
@@ -592,29 +591,16 @@ span {
 }
 
 .contact form .input-box input,
-.contact form .input-box select {
+.contact form .input-box .service-select {
     width: 49%;
+    position: relative;
 }
 
 .contact form textarea {
     resize: none;
 }
 
-.contact form .input-box select {
-    font-family: inherit;
-    border: none;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237541f9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1.5rem center;
-}
 
-.contact form .input-box select:invalid {
-    color: #757575;
-}
 
 .contact form .btn {
     margin-top: 2rem;
@@ -952,7 +938,7 @@ span {
     }
 
     .contact form .input-box input,
-.contact form .input-box select {
+.contact form .input-box .service-select {
         width: 100%;
     }
 
@@ -990,6 +976,50 @@ img {
 @media (max-width:879px){
 .home .profession h3{font-size:2.75rem}
 }
+
+.contact form .service-btn {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    font-family: inherit;
+    color: #757575 !important;
+    background: var(--bg-color);
+    border: none;
+    border-radius: .8rem;
+    margin: .7rem 0;
+    box-shadow: 0 .1rem .5rem var(--shadow-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+}
+.contact form .service-btn.chosen { color: var(--text-color) !important; }
+.contact form #service-label { color: inherit; }
+.contact form .service-arrow { width: 0; height: 0; border-left: .6rem solid transparent; border-right: .6rem solid transparent; border-top: .7rem solid var(--main-color); transition: .3s; flex-shrink: 0; margin-left: 1rem; }
+.contact form .service-select.open .service-arrow { transform: rotate(180deg); }
+.contact form .service-list {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - .4rem);
+    background: var(--bg-color);
+    border-radius: .8rem;
+    box-shadow: 0 .5rem 1.5rem var(--shadow-color);
+    list-style: none;
+    z-index: 50;
+    overflow: hidden;
+    text-align: left;
+}
+.contact form .service-select.open .service-list { display: block; }
+.contact form .service-list li {
+    padding: 1.2rem 1.5rem;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    cursor: pointer;
+}
+.contact form .service-list li:hover { background: var(--main-color); color: #fff; }
 </style>
 </head>
 
@@ -1133,14 +1163,17 @@ img {
             </div>
             <div class="input-box">
                 <input type="tel" id="f-whatsapp" placeholder="WhatsApp Number or Telegram Username" required>
-                <select id="f-service" required>
-                    <option value="" disabled selected>Service You Want</option>
-                    <option>Automation Services</option>
-                    <option>Website Building</option>
-                    <option>Web App Building</option>
-                    <option>Android App from Your Website</option>
-                    <option>Other</option>
-                </select>
+                <div class="service-select" id="service-select">
+                    <button type="button" class="service-btn" id="service-btn" aria-haspopup="listbox" aria-expanded="false"><span id="service-label">Service You Want</span><span class="service-arrow"></span></button>
+                    <ul class="service-list" id="service-list" role="listbox">
+                        <li role="option">Automation Services</li>
+                        <li role="option">Website Building</li>
+                        <li role="option">Web App Building</li>
+                        <li role="option">Android App from Your Website</li>
+                        <li role="option">Other</li>
+                    </ul>
+                    <input type="hidden" id="f-service" value="">
+                </div>
             </div>
             <textarea id="f-msg" cols="30" rows="10" placeholder="About your project" required></textarea>
             <input type="submit" value="Send Message" class="btn"><p id="sent" style="display:none;font-size:1.6rem;margin-top:1.6rem;color:var(--main-color);font-weight:600"></p>
@@ -1249,6 +1282,6 @@ ScrollReveal().reveal('.home-img img, .services-container, .portfolio-box, .test
 ScrollReveal().reveal('.home-content h1, .about-img img', { origin: 'left' });
 ScrollReveal().reveal('.home-content h3, .home-content p, .about-content', { origin: 'right' });
 </script>
-<script>document.getElementById('brief-form').addEventListener('submit',async e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const s=document.getElementById('sent');s.style.display='block';s.textContent='Sending...';try{const r=await fetch('https://mithuroy-portfolio-contact.dmmithuroy.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('f-name'),email:v('f-email'),contact:v('f-whatsapp'),service:v('f-service'),message:v('f-msg')})});if(!r.ok)throw 0;s.textContent='Message sent. I will reply soon.';e.target.reset()}catch(err){s.textContent='Could not send. Please try again.'}});</script></body>
+<script>document.getElementById('brief-form').addEventListener('submit',async e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const s=document.getElementById('sent');if(!v('f-service')){s.style.display='block';s.textContent='Please select a service.';document.getElementById('service-btn').focus();return;}s.style.display='block';s.textContent='Sending...';try{const r=await fetch('https://mithuroy-portfolio-contact.dmmithuroy.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('f-name'),email:v('f-email'),contact:v('f-whatsapp'),service:v('f-service'),message:v('f-msg')})});if(!r.ok)throw 0;s.textContent='Message sent. I will reply soon.';e.target.reset()}catch(err){s.textContent='Could not send. Please try again.'}});</script><script>(()=>{const box=document.getElementById('service-select'),btn=document.getElementById('service-btn'),label=document.getElementById('service-label'),hidden=document.getElementById('f-service');btn.addEventListener('click',e=>{e.stopPropagation();box.classList.toggle('open');btn.setAttribute('aria-expanded',box.classList.contains('open'))});box.querySelectorAll('.service-list li').forEach(li=>li.addEventListener('click',()=>{hidden.value=li.textContent.trim();label.textContent=hidden.value;btn.classList.add('chosen');box.classList.remove('open')}));document.addEventListener('click',()=>box.classList.remove('open'));})();</script></body>
 
 </html>
