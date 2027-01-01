@@ -1025,6 +1025,20 @@ img {
     cursor: pointer;
 }
 .contact form .service-list li:hover { background: var(--main-color); color: #fff; }
+
+@media (max-width:768px){
+html,body{overflow-x:hidden}
+.home{min-height:660px;padding:11rem 3% 18rem}
+.home .profession-container{z-index:2}
+.home .profession-container .profession-box{position:absolute;top:440px;z-index:3}
+.home .profession-box .profession{background:var(--bg-color);border-radius:2rem;padding:8px 16px;box-shadow:0 4px 18px rgba(0,0,0,.12);z-index:3}
+.home .profession h3{font-size:2.5rem;white-space:nowrap}
+.home .profession i{font-size:3rem}
+.home .profession-box .circle{position:absolute}
+.home .profession-container .overlay{position:absolute;top:auto;bottom:-42rem;z-index:0}
+.about{padding-top:6rem}
+@media (max-width:450px){.home{min-height:700px}.home .profession-container .profession-box{top:485px}}
+}
 </style>
 </head>
 
