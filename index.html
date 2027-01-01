@@ -1,570 +1,288 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>Mithu Roy — Web Developer &amp; Automation Builder</title>
-<meta name="description" content="Mithu Roy builds websites, web apps, Android apps from your website URL, and AI automation systems. See live work: PRM AUTOMATION, Vivid Glow Up, Cozy Small Home, Spike Story.">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mithu Roy — Web Developer & Automation Builder</title>
+<meta name="description" content="Mithu Roy builds websites, web apps, Android apps from your website URL, and AI automation for your business.">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 <style>
-:root{
-  --bg:#F6F7F5; --bg-2:#ffffff; --panel:#ffffff; --panel-2:#E6F2F0;
-  --ink:#1A2B2A; --muted:#6B7A78; --faint:#5F6F6C;
-  --green:#0F766E; --green-bright:#0B5F58; --green-dim:#0F766E;
-  --line:#E5E7E3; --line-soft:#E5E7E3;
-  --radius:16px;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--bg:#fdfdfd;--text:#333;--main:#754ef9;--main-dark:#5b34d6;--white:#fdfdfd;--shadow:rgba(0,0,0,.18);--soft:#f3f0ff;--muted:#5c5c66}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+html{font-size:62.5%;overflow-x:hidden;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text)}
+section{min-height:100vh;padding:10rem 7% 4rem}
+.header{position:fixed;top:0;left:0;width:100%;padding:2rem 7%;background:transparent;display:flex;align-items:center;z-index:100;transition:.3s}
+.header.sticky{background:var(--bg);box-shadow:0 .1rem 1rem var(--shadow)}
+.logo{font-size:2.5rem;color:var(--main);font-weight:700;text-decoration:none;margin-right:auto}
+.navbar a{position:relative;font-size:1.7rem;color:var(--white);font-weight:500;margin-right:3.5rem;text-decoration:none}
+.header.sticky .navbar a{color:var(--text)}
+.header.sticky .navbar a.active{color:var(--main)}
+.navbar a.active::before{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:.2rem;background:var(--white)}
+.header.sticky .navbar a.active::before{background:var(--main)}
+#menu-icon{font-size:3.6rem;color:var(--text);display:none;cursor:pointer}
+.btn{display:inline-block;padding:1.2rem 2.8rem;background:var(--main);border-radius:.6rem;box-shadow:0 .2rem .5rem var(--shadow);font-size:1.6rem;color:var(--white);letter-spacing:.1rem;font-weight:600;border:.2rem solid transparent;transition:.3s;text-decoration:none;cursor:pointer}
+.btn:hover{background:transparent;color:var(--main);border-color:var(--main)}
+.heading{font-size:4.5rem;text-align:center;margin-bottom:4rem}
+.heading span{color:var(--main)}
+.home{display:flex;align-items:center;position:relative;overflow:hidden}
+.home-content{max-width:46rem;z-index:2}
+.home-content h3{font-size:3.2rem;font-weight:700;line-height:1.2}
+.home-content h1{font-size:5.6rem;font-weight:700;margin-bottom:.8rem}
+.home-content p{font-size:1.7rem;line-height:1.6;color:var(--muted);margin-bottom:1.2rem}
+.term{font-family:Consolas,Menlo,monospace;background:#16161d;color:#4ade80;border-radius:.8rem;padding:1.2rem 1.6rem;font-size:1.4rem;margin:1.6rem 0 2.2rem;box-shadow:0 .5rem 1.5rem var(--shadow);max-width:44rem}
+.term .dim{color:#9ca3af}
+.social-media a{display:inline-flex;justify-content:center;align-items:center;width:4rem;height:4rem;background:transparent;border:.2rem solid var(--main);border-radius:50%;box-shadow:0 .2rem .5rem var(--shadow);font-size:2rem;color:var(--main);margin:1rem 1.2rem 2.4rem 0;transition:.3s;text-decoration:none}
+.social-media a:hover{background:var(--main);color:var(--white)}
+.profession-container{position:absolute;top:50%;right:0;transform:translateY(-50%);width:768px;height:768px;overflow:hidden;pointer-events:none}
+.profession-container .profession-box{position:absolute;top:0;right:0;width:768px;height:768px;border-radius:50%;display:flex;justify-content:center;align-items:center;animation:rotate 13s ease-out infinite}
+@keyframes rotate{0%,20%{transform:rotate(0deg)}25%,45%{transform:rotate(-90deg)}50%,70%{transform:rotate(-180deg)}75%,95%{transform:rotate(-270deg)}100%{transform:rotate(-360deg)}}
+.profession-box .profession{position:absolute;left:0;display:flex;align-items:center;flex-direction:column;color:var(--main);transform:rotate(calc(360deg/4*var(--i)));transform-origin:384px;background:var(--bg);padding:1.2rem 0}
+.profession-box .profession:nth-child(2),.profession-box .profession:nth-child(4){padding-bottom:2rem}
+.profession i{font-size:3.8rem}
+.profession h3{font-size:3.2rem;line-height:1;text-align:center;max-width:24rem}
+.profession-box .circle{width:560px;height:560px;border:.3rem solid var(--main);border-radius:50%}
+.profession-container .overlay{position:absolute;top:0;right:0;width:0;height:0;border-top:384px solid var(--main);border-right:384px solid var(--main);border-bottom:384px solid var(--main);border-left:384px solid transparent}
+.home-img{position:absolute;bottom:6rem;right:9rem;width:30rem;z-index:1}
+.home-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:2rem;border:.6rem solid #fff;box-shadow:0 1.5rem 3rem var(--shadow);display:block}
+.home-img .cap{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;background:rgba(22,22,29,.82);color:#fff;border-radius:1.2rem;padding:1.2rem 1.6rem;font-family:Consolas,Menlo,monospace;font-size:1.35rem;line-height:1.6}
+.home-img .cap b{color:#4ade80}
+.about{display:flex;justify-content:center;align-items:center;gap:5rem;min-height:auto}
+.about-img{flex:1;max-width:42rem}
+.about-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:2rem;box-shadow:0 1.2rem 2.6rem var(--shadow);display:block}
+.about-content{flex:1.2}
+.about-content h2{text-align:left;margin-bottom:1.6rem}
+.about-content h3{font-size:2.4rem;line-height:1.4;margin-bottom:1.4rem}
+.about-content p{font-size:1.65rem;line-height:1.7;color:var(--muted);margin-bottom:1.6rem}
+.facts{list-style:none;font-size:1.65rem;line-height:2.1;color:var(--muted);margin-bottom:2.2rem}
+.facts b{color:var(--text)}
+.services{min-height:auto}
+.services-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(24rem,1fr));gap:2.4rem}
+.services-box{background:var(--bg);padding:3rem 2.4rem;border-radius:1.6rem;box-shadow:0 .4rem 1.6rem var(--shadow);text-align:center;border-top:.5rem solid var(--main);transition:.3s;display:flex;flex-direction:column}
+.services-box:hover{transform:translateY(-.6rem)}
+.services-box i{font-size:6rem;color:var(--main)}
+.services-box h3{font-size:2.4rem;margin:1.2rem 0}
+.services-box p{font-size:1.55rem;line-height:1.65;color:var(--muted);flex:1}
+.services-box .btn{margin-top:2rem;align-self:center}
+.portfolio{background:var(--soft);min-height:auto}
+.portfolio-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(28rem,1fr));gap:2.4rem}
+.portfolio-box{position:relative;border-radius:1.6rem;overflow:hidden;box-shadow:0 .6rem 1.8rem var(--shadow);min-height:26rem;display:flex;align-items:flex-end;color:#fff;text-decoration:none}
+.portfolio-box .bg{position:absolute;inset:0}
+.p1 .bg{background:linear-gradient(150deg,#0f766e,#134e4a)}
+.p2 .bg{background:linear-gradient(150deg,#e11d63,#7f1d3d)}
+.p3 .bg{background:linear-gradient(150deg,#b45309,#78350f)}
+.p4 .bg{background:linear-gradient(150deg,#1d4ed8,#172554)}
+.portfolio-layer{position:relative;padding:2.6rem;background:linear-gradient(transparent,rgba(0,0,0,.55));width:100%}
+.portfolio-layer .tag{font-family:Consolas,Menlo,monospace;font-size:1.3rem;opacity:.9}
+.portfolio-layer h4{font-size:2.6rem;margin:.4rem 0}
+.portfolio-layer p{font-size:1.55rem;line-height:1.55;opacity:.95}
+.portfolio-layer .visit{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;background:#fff;color:var(--text);padding:.8rem 1.8rem;border-radius:3rem;font-size:1.45rem;font-weight:600}
+.contact{min-height:auto}
+.contact form{max-width:72rem;margin:0 auto;text-align:center}
+.contact .input-box{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.6rem}
+.contact .input-box input,.contact textarea,.contact select{width:100%;padding:1.5rem;font-size:1.6rem;color:var(--text);background:var(--soft);border-radius:.8rem;margin:.8rem 0;border:.15rem solid transparent;outline:none;font-family:inherit}
+.contact .input-box input,.contact .input-box select{flex:1 1 30rem;width:auto}
+.contact input:focus,.contact textarea:focus,.contact select:focus{border-color:var(--main)}
+.contact textarea{resize:none}
+.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.6rem;padding:2rem 7%;background:var(--text);color:var(--white)}
+.footer-text p{font-size:1.55rem}
+.footer-iconTop a{display:inline-flex;justify-content:center;align-items:center;padding:.8rem;background:var(--main);border-radius:.8rem;color:var(--white);text-decoration:none}
+.footer-iconTop a i{font-size:2.4rem}
+@media(max-width:1200px){html{font-size:55%}.profession-container{height:85.8rem}.profession-container .profession-box{right:-12rem;height:85.8rem}.profession-container .overlay{right:-9rem}.home-img{right:5rem;width:27rem}}
+@media(max-width:991px){.header{padding:2rem 4%}section{padding:10rem 4% 3rem}.footer{padding:2rem 4%}}
+@media(max-width:879px){
+.navbar a{color:var(--text)}
+#menu-icon{display:block}
+.navbar{position:absolute;top:100%;left:0;width:100%;padding:1rem 4%;background:var(--bg);border-top:.1rem solid rgba(0,0,0,.1);box-shadow:0 .5rem 1rem var(--shadow);display:none}
+.navbar.active{display:block}
+.navbar a{display:block;font-size:2rem;margin:2.4rem 0}
+.home{padding:12rem 4% 6rem;flex-direction:column;align-items:flex-start}
+.home-content{max-width:60rem}
+.profession-container{display:none}
+.home-img{position:relative;bottom:auto;right:auto;width:100%;max-width:40rem;margin-top:3.4rem}
+.about{flex-direction:column}
+.about-content h2{text-align:center}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
-  font-size:16.5px;line-height:1.65;overflow-x:hidden;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-}
-h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.015em;font-weight:700}
-p{margin:0}
-a{color:inherit}
-::selection{background:#E6F2F0;color:#0B5F58}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
-section{padding:clamp(56px,9vw,92px) 0;scroll-margin-top:76px}
-.sec-label{font-family:var(--mono);font-size:13.5px;color:var(--green);margin-bottom:12px}
-.sec-label::before{content:"// "}
-.sec-title{font-size:clamp(27px,4.2vw,40px);max-width:680px}
-.sec-sub{color:var(--muted);max-width:620px;margin-top:13px;font-size:16.5px}
-
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.nav{display:flex;align-items:center;gap:22px;min-height:64px}
-.logo{font-family:var(--mono);font-weight:700;font-size:16.5px;text-decoration:none;white-space:nowrap}
-.logo .tilde{color:var(--green)}
-.logo .cursor{display:inline-block;width:8px;height:16px;background:var(--green);margin-left:5px;vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-nav.links{margin-left:auto;display:flex;gap:4px;align-items:center}
-nav.links a{text-decoration:none;font-weight:500;font-size:15px;padding:9px 13px;border-radius:9px;color:var(--muted)}
-nav.links a:hover{color:var(--ink);background:var(--panel-2)}
-nav.links a .n{font-family:var(--mono);font-size:12px;color:var(--green);margin-right:5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 22px;border-radius:11px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,transform .15s}
-.btn-green{background:var(--green);color:#ffffff}
-.btn-green:hover{background:var(--green-bright);transform:translateY(-1px)}
-.btn-ghost{background:#ffffff;border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--green);color:var(--green-bright)}
-nav.links a.btn{color:#ffffff;margin-left:10px;min-height:42px;padding:8px 18px}
-nav.links a.btn:hover{background:var(--green-bright);color:#ffffff}
-.menu-btn{display:none;margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;color:var(--ink);font-size:19px;line-height:1}
-
-/* ---------- hero ---------- */
-.hero{padding:clamp(48px,8vw,84px) 0 clamp(52px,8vw,80px);background:#E6F2F0;border-bottom:1px solid var(--line-soft)}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,56px);align-items:center}
-.hero-grid>*,.services>*,.work-grid>*,.about-grid>*,.contact-grid>*{min-width:0}
-.status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--green-bright);border:1px solid var(--line);border-radius:999px;padding:7px 15px;background:#ffffff}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(15,118,110,.14)}
-.hero h1{font-size:clamp(34px,5.4vw,56px);margin:24px 0 18px}
-.hero h1 .name{color:var(--green)}
-.hero-sub{font-size:clamp(16.5px,2vw,18.5px);color:#52635F;max-width:540px}
-.hero-sub b{color:var(--ink);font-weight:600}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-meta{display:flex;gap:clamp(20px,4vw,40px);flex-wrap:wrap;margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}
-.hero-meta div b{font-family:var(--mono);font-size:19px;display:block;color:var(--ink)}
-.hero-meta div span{font-size:13px;color:var(--faint)}
-
-/* terminal */
-.terminal{background:#10201E;border:1px solid #1E3833;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(26,43,42,.18);font-family:var(--mono)}
-.term-bar{display:flex;align-items:center;gap:8px;padding:11px 15px;background:#162B28;border-bottom:1px solid #1E3833}
-.term-bar i{width:11px;height:11px;border-radius:50%}
-.term-bar .title{margin-left:8px;font-size:12.5px;color:#9DB8B2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term-body{padding:20px 20px 22px;font-size:13.8px;line-height:1.85;min-height:296px;white-space:pre-wrap;word-break:break-word}
-.term-body .prompt{color:#4ADE80}
-.term-body .cmd{color:#E6F2F0}
-.term-body .out{color:#A9C4BE}
-.term-body .ok{color:#4ADE80}
-.term-body .caret{display:inline-block;width:8px;height:15px;background:#4ADE80;vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
-
-/* ---------- services ---------- */
-#services{background:#ffffff}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:42px}
-.service{background:var(--panel);border:1px solid var(--line-soft);border-top:4px solid var(--green);border-radius:var(--radius);padding:28px;box-shadow:0 8px 24px rgba(26,43,42,.05);transition:border-color .15s,transform .15s,box-shadow .15s}
-.service:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,43,42,.09)}
-.service .ic{width:46px;height:46px;border-radius:12px;background:#E6F2F0;display:grid;place-items:center;margin-bottom:18px}
-.service .ic svg{width:23px;height:23px;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.service h3{font-size:19.5px;margin-bottom:9px}
-.service>p{color:var(--muted);font-size:15.5px}
-.service ul{margin:16px 0 0;padding:0;list-style:none}
-.service li{padding:4px 0 4px 24px;position:relative;font-size:14.8px;color:#3D4F4C}
-.service li::before{content:"▸";position:absolute;left:2px;color:var(--green);font-family:var(--mono)}
-.service li b{color:var(--ink)}
-
-/* ---------- work ---------- */
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:42px}
-.project{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(26,43,42,.05);transition:border-color .15s,transform .15s,box-shadow .15s}
-.project:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,43,42,.09)}
-.project.featured{grid-column:1/-1;background:#E6F2F0;border-color:#CFE4DF}
-.proj-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.proj-top .folder{color:var(--green);background:#E6F2F0;border-radius:10px;padding:7px}
-.project.featured .folder{background:#ffffff}
-.proj-top .folder svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
-.proj-kind{font-family:var(--mono);font-size:12px;color:var(--faint);margin-left:auto;text-align:right}
-.project h3{font-size:22px}
-.project>p{color:var(--muted);font-size:15.5px;max-width:760px}
-.project .detail{font-size:14.8px;color:#3D4F4C}
-.project .detail b{color:var(--green-bright);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
-.chips span{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--green-bright);background:#E6F2F0;border-radius:999px;padding:3px 11px}
-.project.featured .chips span{background:#ffffff}
-.proj-link{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--green);text-decoration:none;display:inline-flex;gap:7px;align-items:center;min-height:40px;flex-wrap:wrap}
-.proj-link:hover{text-decoration:underline}
-.proj-link .host{color:var(--faint);font-size:12.5px}
-
-/* ---------- about ---------- */
-#about{border-top:1px solid var(--line-soft);background:#ffffff}
-.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,56px);align-items:start}
-.about-copy p{color:var(--muted);margin-top:15px;font-size:16.5px;max-width:560px}
-.about-copy p b{color:var(--ink)}
-.facts{margin:26px 0 0;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--bg);overflow:hidden}
-.facts div{display:flex;gap:16px;padding:13px 20px;font-size:15px;flex-wrap:wrap}
-.facts div+div{border-top:1px solid var(--line-soft)}
-.facts dt{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--green);min-width:118px;padding-top:2px}
-.facts dd{margin:0;color:#3D4F4C}
-.facts dd a{color:var(--green);font-weight:600;text-decoration:none}
-.facts dd a:hover{text-decoration:underline}
-.skills-card{background:#ffffff;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;font-family:var(--mono);box-shadow:0 12px 30px rgba(26,43,42,.07)}
-.skills-card .term-bar{background:#E6F2F0;border-bottom:1px solid var(--line-soft)}
-.skills-card .term-bar .title{color:var(--muted)}
-.skills-body{padding:20px;font-size:13.8px;line-height:2;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
-.skills-body .k{color:var(--green);font-weight:700}
-.skills-body .v{color:#3D4F4C}
-.skills-body .punc{color:var(--faint)}
-
-/* ---------- process ---------- */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:42px}
-.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);padding:24px;box-shadow:0 8px 24px rgba(26,43,42,.05)}
-.step .n{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--green);background:#E6F2F0;border-radius:999px;padding:3px 11px;display:inline-block;margin-bottom:12px}
-.step b{font-size:16.5px;display:block;margin-bottom:7px}
-.step p{color:var(--muted);font-size:14.8px}
-
-/* ---------- contact ---------- */
-#contact{border-top:1px solid var(--line-soft);background:#E6F2F0}
-#contact .sec-sub{color:#52635F}
-.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,56px);align-items:start}
-.direct{margin-top:28px;display:grid;gap:12px;max-width:460px}
-.direct a{display:flex;align-items:center;gap:14px;border:1px solid var(--line-soft);background:var(--panel);border-radius:13px;padding:15px 18px;text-decoration:none;transition:border-color .15s}
-.direct a:hover{border-color:var(--green)}
-.direct svg{width:22px;height:22px;fill:var(--green);flex:none}
-.direct b{display:block;font-size:15.5px}
-.direct .sub{color:var(--faint);font-size:13.5px;font-family:var(--mono)}
-.direct .arrow{margin-left:auto;color:var(--green);font-family:var(--mono)}
-.brief{background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:clamp(22px,4vw,32px);box-shadow:0 14px 34px rgba(26,43,42,.08)}
-.brief h3{font-size:21px}
-.brief>p{color:var(--muted);font-size:15px;margin-top:6px}
-label{font-weight:600;font-size:14px;display:block;margin:18px 0 8px}
-label .mono{font-family:var(--mono);color:var(--green);font-weight:500;font-size:12.5px;margin-right:6px}
-select,input[type=text],textarea{width:100%;font:inherit;font-size:15.5px;padding:12px 14px;border:1px solid #C9D2CE;border-radius:11px;background:var(--bg);color:var(--ink)}
-select:focus,input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
-textarea{resize:vertical;min-height:92px}
-.brief-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}
-.copy-note{font-size:14px;color:var(--green-bright);font-weight:500;margin-top:13px;min-height:1.4em;white-space:pre-wrap;word-break:break-word}
-
-footer{background:#ffffff;border-top:1px solid var(--line-soft);padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--faint);font-size:14px}
-.foot{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.foot .mono{font-family:var(--mono);font-size:13px}
-.foot a{color:var(--muted);text-decoration:none;font-weight:500}
-.foot a:hover{color:var(--green-bright)}
-
-@media(max-width:900px){
-  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
-  .terminal{max-width:620px}
-  .direct{max-width:none}
-}
-@media(max-width:720px){
-  nav.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg-2);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 18px 18px;gap:2px}
-  nav.links.open{display:flex}
-  nav.links a{padding:13px 12px;font-size:16px}
-  nav.links a.btn{margin:10px 0 0}
-  .menu-btn{display:block}
-  .term-body{font-size:12.8px;min-height:264px;padding:16px}
-  .skills-body{font-size:12.8px}
-  .facts dt{min-width:96px}
-  .hero-meta{gap:18px 28px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .btn,.service,.project{transition:none}
-  .logo .cursor,.term-body .caret{animation:none}
-}
+@media(max-width:450px){html{font-size:50%}.home-content h1{font-size:4.6rem}.heading{font-size:3.8rem}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><span class="tilde">~/</span>mithu-roy<span class="cursor" aria-hidden="true"></span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="links" id="navLinks" aria-label="Main">
-      <a href="#services"><span class="n">01.</span>Services</a>
-      <a href="#work"><span class="n">02.</span>Work</a>
-      <a href="#about"><span class="n">03.</span>About</a>
-      <a class="btn btn-green" href="#contact">Start a project</a>
-    </nav>
-  </div>
+<header class="header">
+  <a href="#home" class="logo">Mithu Roy.</a>
+  <nav class="navbar">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="bx bx-menu" id="menu-icon"></div>
 </header>
 
-<main id="top">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="status"><i></i>available for new projects</span>
-        <h1>Hi, I'm <span class="name">Mithu Roy</span>.<br>I build websites &amp; automation systems.</h1>
-        <p class="hero-sub">I'm a developer from <b>Bangladesh</b>. I build <b>websites, web apps and Android apps</b>, and <b>AI automation</b> that creates and posts content for a business every day. Everything below is work I run myself, live on the internet right now.</p>
-        <div class="hero-cta">
-          <a class="btn btn-green" href="#contact">Start a project →</a>
-          <a class="btn btn-ghost" href="#work">See live work</a>
-        </div>
-        <div class="hero-meta">
-          <div><b>4</b><span>live products I run</span></div>
-          <div><b>daily</b><span>automated posting</span></div>
-          <div><b>US · CA · AU</b><span>readers my sites target</span></div>
-        </div>
-      </div>
-
-      <div class="terminal" aria-label="Terminal showing information about Mithu Roy">
-        <div class="term-bar">
-          <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-          <span class="title">mithu@portfolio: ~</span>
-        </div>
-        <div class="term-body" id="termBody"></div>
-      </div>
+<section class="home" id="home">
+  <div class="home-content">
+    <h3>Hello, I am</h3>
+    <h1>Mithu Roy</h1>
+    <p>I build websites, web apps and automation for businesses — and I turn your website into an Android app that stays in real-time sync with every update you make.</p>
+    <div class="term"><span class="dim">$</span> whoami<br>mithu roy — web developer &amp; automation builder</div>
+    <div class="social-media">
+      <a href="https://github.com/dmmithuroy" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+      <a href="https://www.facebook.com/vividglowup" target="_blank" rel="noopener" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
     </div>
+    <a href="#contact" class="btn">Start a Project</a>
   </div>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="wrap">
-      <p class="sec-label">services</p>
-      <h2 class="sec-title">What I can build for you</h2>
-      <p class="sec-sub">Four services. Each one is something I already use in my own products, so you get a system that is tested in real use — not a demo.</p>
-
-      <div class="services">
-        <article class="service">
-          <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>
-          <h3>Automation services</h3>
-          <p>AI automation for the daily work of promoting a business — writing, images, scheduling and posting.</p>
-          <ul>
-            <li>Social media automation: Pinterest, Instagram, Facebook, X, Threads</li>
-            <li>AI writes the post and creates the image</li>
-            <li>Posts go out on schedule, hands-off</li>
-            <li>Dashboard with queue, status and analytics</li>
-          </ul>
-        </article>
-
-        <article class="service">
-          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
-          <h3>Website building</h3>
-          <p>A fast, mobile-friendly website with a clean custom design — built so visitors can easily contact or order from you.</p>
-          <ul>
-            <li>Custom design, made for your business</li>
-            <li>Works properly on phone and computer</li>
-            <li>Clear contact / order buttons</li>
-            <li>Basic SEO setup for Google</li>
-          </ul>
-        </article>
-
-        <article class="service">
-          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg></span>
-          <h3>Web app building</h3>
-          <p>Custom web applications that run in the browser — user accounts, dashboards, admin panels and online tools.</p>
-          <ul>
-            <li>Login and user accounts</li>
-            <li>Admin panel to control everything</li>
-            <li>Database-backed features</li>
-            <li>Structure ready to grow later</li>
-          </ul>
-        </article>
-
-        <article class="service">
-          <span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3M12 18.5h.01"/></svg></span>
-          <h3>Android app from your website</h3>
-          <p>I turn your website into a real Android app using Android Studio, built directly from your website URL.</p>
-          <ul>
-            <li>Your website becomes an Android app</li>
-            <li>Built with Android Studio from your URL</li>
-            <li><b>Real-time sync:</b> update the website and the app updates automatically</li>
-            <li>No reinstall needed for content updates</li>
-          </ul>
-        </article>
-      </div>
+  <div class="profession-container" aria-hidden="true">
+    <div class="profession-box">
+      <div class="profession" style="--i:0;"><i class="bx bx-code-alt"></i><h3>Web Developer</h3></div>
+      <div class="profession" style="--i:1;"><i class="bx bx-bot"></i><h3>Automation Builder</h3></div>
+      <div class="profession" style="--i:2;"><i class="bx bx-window-alt"></i><h3>Web App Builder</h3></div>
+      <div class="profession" style="--i:3;"><i class="bx bxl-android"></i><h3>Android App Builder</h3></div>
+      <div class="circle"></div>
     </div>
-  </section>
-
-  <!-- WORK -->
-  <section id="work">
-    <div class="wrap">
-      <p class="sec-label">work</p>
-      <h2 class="sec-title">Live projects — open them and check</h2>
-      <p class="sec-sub">No screenshots, no mockups. Every project below is a real site you can visit right now.</p>
-
-      <div class="work-grid">
-        <article class="project featured">
-          <div class="proj-top">
-            <span class="folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="proj-kind">saas platform · main product</span>
-          </div>
-          <h3>PRM AUTOMATION</h3>
-          <p>An AI social-media automation platform. A user connects their social accounts once; after that the system writes content with AI, creates the image, and posts a short hook across platforms every day. The full text stays on the website, so readers click through and the site gets the traffic.</p>
-          <p class="detail"><b>Includes:</b> multi-user accounts, scheduler with queue and calendar, analytics dashboard, pricing plans (Free / Pro / Business), blog and RSS automation.</p>
-          <div class="chips"><span>PHP</span><span>MySQL</span><span>AI APIs</span><span>OAuth</span><span>Scheduler</span><span>Dashboard</span></div>
-          <a class="proj-link" href="https://automation.presentearningzone.com/" target="_blank" rel="noopener">visit live site → <span class="host">automation.presentearningzone.com</span></a>
-        </article>
-
-        <article class="project">
-          <div class="proj-top">
-            <span class="folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="proj-kind">beauty blog · seo</span>
-          </div>
-          <h3>Vivid Glow Up</h3>
-          <p>Skincare, haircare and beauty blog written for readers in the USA, Canada and Australia. Two SEO articles a day, shared to Pinterest, Instagram, Threads and X with the article's own photo.</p>
-          <div class="chips"><span>SEO articles</span><span>Pinterest</span><span>Social automation</span></div>
-          <a class="proj-link" href="https://vividglowup.blogspot.com" target="_blank" rel="noopener">visit live site → <span class="host">vividglowup.blogspot.com</span></a>
-        </article>
-
-        <article class="project">
-          <div class="proj-top">
-            <span class="folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="proj-kind">home niche · custom theme</span>
-          </div>
-          <h3>Cozy Small Home</h3>
-          <p>Home decor, storage and small-space living site with a fully custom theme I built for it. Grown mainly through Pinterest — three tall pins a day linking back to the articles.</p>
-          <div class="chips"><span>Custom theme</span><span>Pinterest growth</span><span>SEO</span></div>
-          <a class="proj-link" href="https://mycozysmallhome.blogspot.com/" target="_blank" rel="noopener">visit live site → <span class="host">mycozysmallhome.blogspot.com</span></a>
-        </article>
-
-        <article class="project">
-          <div class="proj-top">
-            <span class="folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="proj-kind">article website</span>
-          </div>
-          <h3>Spike Story</h3>
-          <p>Article website on its own domain, built for comfortable reading — clean layout, fast pages, nothing in the reader's way.</p>
-          <div class="chips"><span>Web design</span><span>Content site</span><span>SEO</span></div>
-          <a class="proj-link" href="https://spikestory.com" target="_blank" rel="noopener">visit live site → <span class="host">spikestory.com</span></a>
-        </article>
-
-        <article class="project">
-          <div class="proj-top">
-            <span class="folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="proj-kind">next project</span>
-          </div>
-          <h3>Your project</h3>
-          <p>Have a business, a blog idea, or daily work you want automated? Send the short brief below and I'll reply with a plan and a clear price before any work starts.</p>
-          <div class="chips"><span>Website</span><span>Web app</span><span>Android app</span><span>Automation</span></div>
-          <a class="proj-link" href="#contact">start a project →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap about-grid">
-      <div class="about-copy">
-        <p class="sec-label">about</p>
-        <h2 class="sec-title">A developer who runs his own products</h2>
-        <p>I'm <b>Mithu Roy</b>, based in <b>Bangladesh</b> and working with clients online. I don't only build for clients — I run my own platform and content sites every day, so I know from practice what keeps a site fast, what Google and Pinterest actually reward, and where automation saves real time.</p>
-        <p>When you hire me, you get that same setup pointed at your business: a clean site, and systems that keep promoting it after launch day.</p>
-        <dl class="facts">
-          <div><dt>name</dt><dd>Mithu Roy</dd></div>
-          <div><dt>location</dt><dd>Bangladesh · works worldwide, online</dd></div>
-          <div><dt>focus</dt><dd>Websites, web apps, Android apps, AI automation</dd></div>
-          <div><dt>github</dt><dd><a href="https://github.com/dmmithuroy" target="_blank" rel="noopener">github.com/dmmithuroy</a></dd></div>
-        </dl>
-      </div>
-
-      <div class="skills-card" aria-label="Skills list">
-        <div class="term-bar">
-          <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-          <span class="title">skills.json</span>
-        </div>
-        <div class="skills-body"><span class="punc">{</span>
-  <span class="k">"languages"</span><span class="punc">:</span> <span class="v">["PHP", "JavaScript", "HTML", "CSS"]</span><span class="punc">,</span>
-  <span class="k">"backend"</span><span class="punc">:</span>   <span class="v">["MySQL", "REST APIs", "OAuth"]</span><span class="punc">,</span>
-  <span class="k">"mobile"</span><span class="punc">:</span>    <span class="v">["Android Studio"]</span><span class="punc">,</span>
-  <span class="k">"ai"</span><span class="punc">:</span>        <span class="v">["AI content APIs", "automation pipelines"]</span><span class="punc">,</span>
-  <span class="k">"growth"</span><span class="punc">:</span>    <span class="v">["SEO", "Pinterest", "social scheduling"]</span><span class="punc">,</span>
-  <span class="k">"design"</span><span class="punc">:</span>    <span class="v">["responsive UI", "dashboards"]</span>
-<span class="punc">}</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process">
-    <div class="wrap">
-      <p class="sec-label">process</p>
-      <h2 class="sec-title">How a project goes</h2>
-      <div class="steps">
-        <div class="step"><span class="n">step_01</span><b>You send the brief</b><p>What you sell, who should buy it, and what you need built. The form below takes a minute.</p></div>
-        <div class="step"><span class="n">step_02</span><b>Plan and price first</b><p>I reply with what I'll build and a clear price. Nothing starts until you agree.</p></div>
-        <div class="step"><span class="n">step_03</span><b>I build and test</b><p>Design, code and automation — checked on phone and computer before you see it.</p></div>
-        <div class="step"><span class="n">step_04</span><b>Launch, then it runs</b><p>Your site or app goes live. If automation is part of it, posting and promotion keep running daily.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="sec-label">contact</p>
-        <h2 class="sec-title">Tell me what you want to build</h2>
-        <p class="sec-sub">Answer three quick questions. The button copies a ready-to-send message — paste it to me on GitHub or Facebook and I'll reply with a plan and price.</p>
-        <div class="direct">
-          <a href="https://github.com/dmmithuroy" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41.36 1.11 0 2.23-.01 1.75 0 1.24.01 1.76.01.3.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-            <span><b>GitHub</b><span class="sub">@dmmithuroy</span></span><span class="arrow">→</span>
-          </a>
-          <a href="https://facebook.com/vividglowup" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
-            <span><b>Facebook</b><span class="sub">facebook.com/vividglowup</span></span><span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <form class="brief" id="briefForm">
-        <h3>Project brief</h3>
-        <p>Less than a minute. No account, nothing is sent anywhere — it just copies text for you.</p>
-        <label for="fType"><span class="mono">01</span>What do you need?</label>
-        <select id="fType">
-          <option>Automation service</option>
-          <option>Website building</option>
-          <option>Web app building</option>
-          <option>Android app from my website (Android Studio)</option>
-          <option>Full package (website + app + automation)</option>
-          <option>Something else</option>
-        </select>
-        <label for="fName"><span class="mono">02</span>Your name / business name</label>
-        <input type="text" id="fName" placeholder="e.g. Rahim — Rahim Fashion Store" autocomplete="name">
-        <label for="fGoal"><span class="mono">03</span>Your main goal</label>
-        <select id="fGoal">
-          <option>More orders / customers</option>
-          <option>More website traffic</option>
-          <option>Save time with automation</option>
-          <option>Look professional &amp; trusted</option>
-          <option>Grow on social media</option>
-        </select>
-        <label for="fDetails"><span class="mono">04</span>Anything else I should know? (optional)</label>
-        <textarea id="fDetails" placeholder="e.g. I sell clothes online. I want a website with order buttons and daily Facebook + Pinterest posts."></textarea>
-        <div class="brief-actions">
-          <button type="button" class="btn btn-green" id="copyBtn">Copy my brief</button>
-          <a class="btn btn-ghost" href="https://github.com/dmmithuroy" target="_blank" rel="noopener">Then send it here →</a>
-        </div>
-        <p class="copy-note" id="copyNote" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span class="mono">© <span id="year"></span> mithu-roy · built by hand, no template</span>
-    <span><a href="#services">Services</a> &nbsp;·&nbsp; <a href="#work">Work</a> &nbsp;·&nbsp; <a href="https://github.com/dmmithuroy" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="#contact">Start a project</a></span>
+    <div class="overlay"></div>
   </div>
+
+  <div class="home-img">
+    <img src="mithu.png" alt="Mithu Roy">
+    <div class="cap"><b>mithu@dev</b> — websites, web apps,<br>automation &amp; Android apps</div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-img"><img src="mithu.png" alt="Mithu Roy"></div>
+  <div class="about-content">
+    <h2 class="heading">About <span>Me</span></h2>
+    <h3>I build the tools I use every day — then I build them for clients.</h3>
+    <p>I run my own live products: an AI social-media automation platform, content websites that publish every day, and the systems behind them. That means when I build for you, I am not guessing — I use the same approach on my own business first.</p>
+    <p>Need a website, a web app, an Android app for your website, or automation that saves you hours every week? Tell me what you want to achieve, and I will build it clean, fast and ready to grow.</p>
+    <ul class="facts">
+      <li><b>Based in:</b> Bangladesh</li>
+      <li><b>Work:</b> Websites, web apps, Android apps, automation</li>
+      <li><b>Live projects:</b> 4 and growing</li>
+      <li><b>GitHub:</b> @dmmithuroy</li>
+    </ul>
+    <a href="#portfolio" class="btn">See My Work</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="heading">My <span>Services</span></h2>
+  <div class="services-container">
+    <div class="services-box">
+      <i class="bx bx-bot"></i>
+      <h3>Automation Services</h3>
+      <p>AI-powered automation for your business — auto social-media posting, content workflows and repetitive tasks done for you, every day, without manual work.</p>
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+    <div class="services-box">
+      <i class="bx bx-code-alt"></i>
+      <h3>Website Building</h3>
+      <p>A fast, responsive business website that looks professional on phone and computer, loads quickly, and turns visitors into customers.</p>
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+    <div class="services-box">
+      <i class="bx bx-window-alt"></i>
+      <h3>Web App Building</h3>
+      <p>Custom web applications with dashboards, user accounts and real features — built around exactly how your business works.</p>
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+    <div class="services-box">
+      <i class="bx bxl-android"></i>
+      <h3>Android App from Your Website</h3>
+      <p>I turn your website URL into a real Android app with Android Studio. Update your website and the app updates automatically in real time — no reinstall, ever.</p>
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <h2 class="heading">Latest <span>Projects</span></h2>
+  <div class="portfolio-container">
+    <a class="portfolio-box p1" href="https://automation.presentearningzone.com/" target="_blank" rel="noopener">
+      <div class="bg"></div>
+      <div class="portfolio-layer">
+        <div class="tag">// ai automation platform</div>
+        <h4>PRM AUTOMATION</h4>
+        <p>Multi-user AI platform that writes, designs and auto-posts content to connected social accounts every day.</p>
+        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
+      </div>
+    </a>
+    <a class="portfolio-box p2" href="https://vividglowup.blogspot.com" target="_blank" rel="noopener">
+      <div class="bg"></div>
+      <div class="portfolio-layer">
+        <div class="tag">// content website</div>
+        <h4>Vivid Glow Up</h4>
+        <p>Skincare and haircare blog for an international audience, publishing daily with full SEO and social promotion.</p>
+        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
+      </div>
+    </a>
+    <a class="portfolio-box p3" href="https://mycozysmallhome.blogspot.com/" target="_blank" rel="noopener">
+      <div class="bg"></div>
+      <div class="portfolio-layer">
+        <div class="tag">// content website</div>
+        <h4>Cozy Small Home</h4>
+        <p>Home decor and small-space living website grown through Pinterest, with daily posts and pins.</p>
+        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
+      </div>
+    </a>
+    <a class="portfolio-box p4" href="https://spikestory.com" target="_blank" rel="noopener">
+      <div class="bg"></div>
+      <div class="portfolio-layer">
+        <div class="tag">// article website</div>
+        <h4>Spike Story</h4>
+        <p>Article publishing website built and maintained end to end, from design to daily content operations.</p>
+        <span class="visit">Visit live site <i class="bx bx-link-external"></i></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="heading">Contact <span>Me!</span></h2>
+  <form id="brief-form">
+    <div class="input-box">
+      <input type="text" id="f-name" placeholder="Your Name" required>
+      <select id="f-service" required>
+        <option value="">Select a service</option>
+        <option>Automation Services</option>
+        <option>Website Building</option>
+        <option>Web App Building</option>
+        <option>Android App from My Website</option>
+      </select>
+    </div>
+    <textarea id="f-msg" cols="30" rows="8" placeholder="Tell me about your project — what do you want to build?" required></textarea>
+    <input type="submit" value="Copy Message & Contact Me" class="btn">
+    <p id="copied" style="display:none;font-size:1.55rem;margin-top:1.6rem;color:var(--main);font-weight:600">Message copied. Now paste it to me on Facebook or GitHub — links are at the top of this page.</p>
+  </form>
+</section>
+
+<footer class="footer">
+  <div class="footer-text"><p>Copyright &copy; 2027 Mithu Roy | All Rights Reserved.</p></div>
+  <div class="footer-iconTop"><a href="#home" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a></div>
 </footer>
 
 <script>
-(function(){
-  "use strict";
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  /* mobile menu */
-  var menuBtn = document.getElementById("menuBtn");
-  var navLinks = document.getElementById("navLinks");
-  menuBtn.addEventListener("click", function(){
-    var open = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.textContent = open ? "✕" : "☰";
+let menuIcon=document.querySelector('#menu-icon'),navbar=document.querySelector('.navbar');
+menuIcon.onclick=()=>{menuIcon.classList.toggle('bx-x');navbar.classList.toggle('active')};
+let sections=document.querySelectorAll('section'),navLinks=document.querySelectorAll('header nav a');
+window.onscroll=()=>{
+  sections.forEach(sec=>{
+    let top=window.scrollY,offset=sec.offsetTop-150,height=sec.offsetHeight,id=sec.getAttribute('id');
+    if(top>=offset&&top<offset+height){navLinks.forEach(l=>l.classList.remove('active'));let a=document.querySelector('header nav a[href*='+id+']');if(a)a.classList.add('active')}
   });
-  navLinks.addEventListener("click", function(e){
-    if(e.target.closest("a")){ navLinks.classList.remove("open"); menuBtn.textContent = "☰"; menuBtn.setAttribute("aria-expanded","false"); }
-  });
-
-  /* hero terminal */
-  var lines = [
-    {cmd:"whoami", out:"mithu-roy — web developer, bangladesh"},
-    {cmd:"ls ~/projects", out:"prm-automation/  vivid-glow-up/\ncozy-small-home/  spike-story/"},
-    {cmd:"./run --services", out:"[ok] automation   [ok] websites\n[ok] web apps     [ok] android apps"},
-    {cmd:"status", out:"accepting new projects"}
-  ];
-  var term = document.getElementById("termBody");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-  function outHtml(s){ return esc(s).replace(/\[ok\]/g,'<span class="ok">[ok]</span>'); }
-  function renderAll(){
-    var html = "";
-    lines.forEach(function(l){
-      html += '<span class="prompt">$</span> <span class="cmd">' + esc(l.cmd) + '</span>\n' +
-              '<span class="out">' + outHtml(l.out) + '</span>\n\n';
-    });
-    html += '<span class="prompt">$</span> <span class="caret"></span>';
-    term.innerHTML = html;
-  }
-
-  if(reduced){
-    renderAll();
-  } else {
-    var li = 0, ci = 0, html = "";
-    function type(){
-      if(li >= lines.length){
-        term.innerHTML = html + '<span class="prompt">$</span> <span class="caret"></span>';
-        return;
-      }
-      var line = lines[li];
-      if(ci <= line.cmd.length){
-        term.innerHTML = html + '<span class="prompt">$</span> <span class="cmd">' + esc(line.cmd.slice(0,ci)) + '</span><span class="caret"></span>';
-        ci++;
-        setTimeout(type, 42);
-      } else {
-        html += '<span class="prompt">$</span> <span class="cmd">' + esc(line.cmd) + '</span>\n' +
-                '<span class="out">' + outHtml(line.out) + '</span>\n\n';
-        term.innerHTML = html;
-        li++; ci = 0;
-        setTimeout(type, 380);
-      }
-    }
-    type();
-  }
-
-  /* project brief copy */
-  var note = document.getElementById("copyNote");
-  document.getElementById("copyBtn").addEventListener("click", function(){
-    var name = document.getElementById("fName").value.trim();
-    var details = document.getElementById("fDetails").value.trim();
-    var msg = "Hello Mithu Roy! I want to start a project.\n\n" +
-      "• I need: " + document.getElementById("fType").value + "\n" +
-      "• My name / business: " + (name || "(not given)") + "\n" +
-      "• My main goal: " + document.getElementById("fGoal").value +
-      (details ? "\n• Details: " + details : "") +
-      "\n\nPlease send me your quote and next steps. Thank you!";
-    function done(){ note.textContent = "Copied. Now paste it in a message to me on GitHub or Facebook."; }
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = msg; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); done(); }
-      catch(e){ note.textContent = msg; }
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(msg).then(done, fallback);
-    } else { fallback(); }
-  });
-})();
+  document.querySelector('.header').classList.toggle('sticky',window.scrollY>100);
+  menuIcon.classList.remove('bx-x');navbar.classList.remove('active');
+};
+document.getElementById('brief-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('f-name').value.trim();
+  const service=document.getElementById('f-service').value;
+  const msg=document.getElementById('f-msg').value.trim();
+  const text='Hello Mithu, I am '+name+'. I want: '+service+'. '+msg;
+  try{await navigator.clipboard.writeText(text)}catch(err){}
+  document.getElementById('copied').style.display='block';
+});
 </script>
 </body>
 </html>
