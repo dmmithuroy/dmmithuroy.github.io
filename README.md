@@ -15,7 +15,6 @@
 | 🚀 PRM AUTOMATION (আমার AI Automation Platform) | https://automation.presentearningzone.com/ |
 | 💄 Vivid Glow Up (Skincare & Haircare Blog) | https://vividglowup.blogspot.com/ |
 | 🏠 Cozy Small Home (Home Decor Blog) | https://mycozysmallhome.blogspot.com/ |
-| 📰 Spike Story | https://spikestory.com/ |
 
 > **নোট:** `mithuroy.is-a.dev` subdomain-এর আবেদন করা হয়েছে, এখনো অনুমোদনের অপেক্ষায় আছে। অনুমোদন পেলে website ওই ঠিকানাতেও চলবে। এখন মূল ঠিকানা হলো https://dmmithuroy.github.io/
 
@@ -35,7 +34,6 @@
 - **PRM AUTOMATION** — AI platform, নিজে লেখে, design করে, social account-এ প্রতিদিন auto post করে।
 - **Vivid Glow Up** — আন্তর্জাতিক পাঠকের জন্য skincare ও haircare blog।
 - **Cozy Small Home** — ছোট বাসার decor, storage আর organization নিয়ে blog।
-- **Spike Story** — আমার নিজের content website।
 - এছাড়া automation service আর website-to-Android app service-এর কাজ।
 
 ## ✉️ Contact Form কীভাবে কাজ করে
